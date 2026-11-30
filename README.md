@@ -40,8 +40,10 @@ in `look.css` and a button in `profile.js`.
 Readable sizes: the older stylesheets wrote their small labels for a narrow display font and enlarged them with
 `font-size-adjust`. With Inter that is `font-size-adjust: 0.82; font-size-adjust: cap-height 1.09` (about 1.5 times
 the written size); keep that pair when you copy such a rule. Where `look.css` sets a size in px it switches the
-adjustment off (`font-size-adjust: none`). No text is smaller than 12 px. On a phone the top bar of the admin shows
-the logo without the name so the buttons fit.
+adjustment off (`font-size-adjust: none`). No text is smaller than 12 px. The top bar makes room where it is tight: on a
+phone the admin sees the logo without the name; on a laptop (1141 to 1440 px wide) someone logged in sees the logo
+without the name, the admin button without its word, and under 1281 px no settings wheel (Settings stays a tab of the
+profile). A menu item never breaks over two lines.
 
 ## Phones
 - **Five pages next to each other**, with a bar at the bottom: **For you · Home · Chat · Book · Scores**. Tap one, or

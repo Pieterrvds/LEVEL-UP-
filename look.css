@@ -105,6 +105,23 @@ body *:not(h1):not(h2):not(h3):not(svg):not(svg *) { letter-spacing: 0 !importan
 }
 
 /* "picked for you": a long title never climbs under the label in the corner */
+/* The top bar on a computer: a menu item never breaks over lines, and where the bar is tight (a laptop, someone logged
+   in) it makes room: the logo without the name, the admin button without its word, less space between the items. */
+.nav a { white-space: nowrap; }
+@media (min-width: 1141px) and (max-width: 1560px) {
+  .hud { gap: 14px; padding: 0 20px; }
+  .nav { gap: 0; }
+  .nav a { padding: 10px 7px; }
+  .hud-admin-label { display: none; }
+  .hud-admin { padding: 0 12px; margin-left: 6px; }
+}
+@media (min-width: 1141px) and (max-width: 1440px) { .hud:has(.hud-player) .brand-name { display: none; } }
+@media (min-width: 1141px) and (max-width: 1280px) {
+  .nav a { padding: 10px 5px; }
+  .hud:has(.hud-player) .hud-gear { display: none; }
+}
+/* the week grid on a computer: the small line in a slot ("+75 XP", "3/12") was under 11 px */
+@media (min-width: 641px) { .slot-state { font-size: 0.5rem; } }
 .fy-class { padding-top: 46px; }
 /* the shop's category tiles: the name always fits, also "Supplementen" on a small phone */
 @media (max-width: 760px) { .cat-text b { font-size: clamp(0.95rem, 4.3vw, 1.2rem) !important; overflow-wrap: anywhere; } }
