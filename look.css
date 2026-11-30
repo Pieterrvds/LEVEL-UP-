@@ -130,6 +130,11 @@ body *:not(h1):not(h2):not(h3):not(svg):not(svg *) { letter-spacing: 0 !importan
 }
 /* the week grid on a computer: the small line in a slot ("+75 XP", "3/12") was under 11 px */
 @media (min-width: 641px) { .slot-state { font-size: 0.5rem; } }
+/* Booking on a phone: the hour in its box. The old narrow font fitted "16:00" with room to spare; in Inter, enlarged,
+   it was wider than the box on a small screen. A plain size that fits four boxes in a row down to 320 px. */
+.time-chip { font-family: var(--sans) !important; font-size: 15px !important; font-size-adjust: none !important; line-height: 1.2 !important;
+  letter-spacing: 0 !important; border-radius: 12px !important; padding: 0 2px !important; }
+@media (max-width: 340px) { .time-chip { font-size: 14px !important; } .list-times { gap: 6px !important; } }
 .fy-class { padding-top: 46px; }
 /* the shop's category tiles: the name always fits, also "Supplementen" on a small phone */
 @media (max-width: 760px) { .cat-text b { font-size: clamp(0.95rem, 4.3vw, 1.2rem) !important; overflow-wrap: anywhere; } }
