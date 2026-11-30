@@ -1102,10 +1102,11 @@ function renderAppPanel() {
       <h3 class="panel-sub" id="notifications">Notifications</h3>
       ${LevelUp.notifyHtml()}
       <h3 class="panel-sub" id="look">Look</h3>
-      <label class="switch-row">
-        <span><b>Light look</b><small>Light colours instead of dark. Only on this device.</small></span>
-        <input type="checkbox" class="switch" role="switch" data-theme-switch ${window.LEVELUP_THEME === "light" ? "checked" : ""}>
-      </label>
+      <div class="look-pick" role="group" aria-label="Look">
+        ${[["dark", "Dark"], ["light", "Light"], ["midnight", "Midnight"]].map(([id, name]) => `
+        <button type="button" data-theme-set="${id}" aria-pressed="${(window.LEVELUP_THEME || "dark") === id}"><i class="look-dot look-${id}" aria-hidden="true"></i><span>${name}</span></button>`).join("")}
+      </div>
+      <p class="muted look-note">Only on this device.</p>
     </section>`;
 }
 

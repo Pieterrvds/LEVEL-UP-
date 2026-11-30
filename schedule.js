@@ -354,7 +354,8 @@ function nextOpenSlots(limit) {
 
 function renderQuestBoard() {
   if (!questList) return;
-  document.getElementById("partyFaces").innerHTML = TRAINERS.map((t) =>
+  // at most five faces: with a big team the text next to them still has room
+  document.getElementById("partyFaces").innerHTML = TRAINERS.slice(0, 5).map((t) =>
     `<img src="${t.img}" alt="${esc(t.short)}" data-coach="${t.id}" style="--c:${t.color}">`).join("");
   document.getElementById("partyText").textContent = `${TRAINERS.length} trainers ready to coach you`;
 

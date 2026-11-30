@@ -13,7 +13,7 @@ Personal training platform with a sports-game look ("FC Ultimate"): players and 
 - `archive/webshop-v1/`: the old webshop, kept for reference
 - `archive/img/`: photos no longer used on the site
 
-## The look: dark or light
+## The look: dark, light or midnight
 The site wears the shapes of LEVEL-UP movement (the new app, in its own repository):
 
 - **Always:** buttons are pills and never slanted, one font (Inter) without capitals or slanted letters, labels and
@@ -21,15 +21,27 @@ The site wears the shapes of LEVEL-UP movement (the new app, in its own reposito
   the bottom on a phone (with a small handle on top). The bar at the bottom is calm: the open page sits in a pill.
 - **Dark (the standard):** the Carbon 2.0 colours and the photos of the gym behind the pages, as before.
 - **Light:** the colours of LEVEL-UP movement (light background, white cards, a dark green main button, green for
-  "on"), with no photos behind text. A member picks it with the sun button next to NL | EN (the top bar on a
-  computer, the menu on a phone, the footer) or in Profile → Settings → Look. The choice is remembered per browser
-  (`levelup.theme`); it is not stored in the account.
+  "on"), with no photos behind text.
+- **Midnight:** deep indigo with a soft gradient from lavender blue to cyan on the main button, the XP bars and
+  your own chat bubbles; the photos of the gym stay, fainter.
 
-How it is built: `look.js` is loaded in `<head>` on every page and sets `<html data-theme="dark|light">` before the
-page shows; it also adds the button after every `[data-lang-switch]` and keeps `<meta name="theme-color">` right.
-`look.css` is loaded last. Its first half (the shapes) always applies; its second half is every rule under
-`html[data-theme="light"]`. It overrides the older stylesheets, so many rules carry `!important`: a new component
-should be checked in both looks. The level colour, gold for XP and the mascot stay the same in both.
+A member picks a look in Profile → Settings → Look (three buttons) or with the button next to NL | EN (the top bar
+on a computer, the menu on a phone, the footer), which goes to the next look each time. The choice is remembered per
+browser (`levelup.theme`); it is not stored in the account.
+
+How it is built: `look.js` is loaded in `<head>` on every page and sets `<html data-theme="dark|light|midnight">`
+before the page shows; it also adds the button after every `[data-lang-switch]`, marks the chosen
+`[data-theme-set]` button and keeps `<meta name="theme-color">` right. `look.css` is loaded last. Its first part (the
+shapes) always applies; then come every rule under `html[data-theme="light"]` and the block
+`html[data-theme="midnight"]`. It overrides the older stylesheets, so many rules carry `!important`: a new component
+should be checked in all three looks. A fourth look is a new entry in `LOOKS` (`look.js`), a block of colour tokens
+in `look.css` and a button in `profile.js`.
+
+Readable sizes: the older stylesheets wrote their small labels for a narrow display font and enlarged them with
+`font-size-adjust`. With Inter that is `font-size-adjust: 0.82; font-size-adjust: cap-height 1.09` (about 1.5 times
+the written size); keep that pair when you copy such a rule. Where `look.css` sets a size in px it switches the
+adjustment off (`font-size-adjust: none`). No text is smaller than 12 px. On a phone the top bar of the admin shows
+the logo without the name so the buttons fit.
 
 ## Phones
 - **Five pages next to each other**, with a bar at the bottom: **For you · Home · Chat · Book · Scores**. Tap one, or
@@ -85,7 +97,7 @@ Desktop is unchanged. The phone rules live in the `@media (max-width: 640px / 76
 - `i18n.js` + `i18n-nl.js`: Dutch translation layer (see "Dutch and English")
 - `privacy.html`: privacy policy (NL + EN)
 - `style.css` (shared + home), `shop.css`, `profile.css`, `admin.css`, `chat.css`
-- `look.css` + `look.js`: the look of the whole site, loaded after every other stylesheet (see "The look: dark or light")
+- `look.css` + `look.js`: the look of the whole site, loaded after every other stylesheet (see "The look: dark, light or midnight")
 
 ## Server (Supabase)
 Accounts and all data live in Supabase (project `zdwlihbsmqiggpyensxc`, region eu-west-1). The website only uses

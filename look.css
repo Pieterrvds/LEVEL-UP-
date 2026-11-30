@@ -3,20 +3,26 @@
    - Always (dark, the standard): pill buttons, one font (Inter) without capitals or slant, round labels and photos,
      pop-ups that slide up from the bottom on a phone, a calm bottom bar. Loaded after every other stylesheet, so it
      wins where an older rule still says otherwise (hence the !important).
-   - html[data-theme="light"]: the light colours of LEVEL-UP movement, no photos behind text. Chosen with the sun/moon
-     button next to NL | EN or in Profile -> Settings -> Look; remembered per browser ("levelup.theme", look.js).
+   - html[data-theme="light"]: the light colours of LEVEL-UP movement, no photos behind text.
+   - html[data-theme="midnight"]: deep indigo with a soft gradient from lavender blue to cyan on the main button and
+     the XP bars, peach for XP. The photos stay, but faint.
+   A look is chosen with the button next to NL | EN (it goes to the next one) or in Profile -> Settings -> Look;
+   remembered per browser ("levelup.theme", look.js).
    ========================================================= */
 :root { --display: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --skew: 0deg; --radius: 12px; }
-body *:not(svg):not(svg *) { font-style: normal !important; text-transform: none !important; font-size-adjust: none !important; }
+/* The old look set its labels in a tall, narrow font and enlarged them by their capital height (font-size-adjust in
+   style.css and friends). With Inter the same rule keeps them readable: 1.5 times the written size, about as wide
+   as before. Where this file gives a size in px itself, the enlarging is switched off (font-size-adjust: none). */
+body *:not(svg):not(svg *) { font-style: normal !important; text-transform: none !important; }
 h1, h2, h3, .section-title, .title, .auth-title, .fy-hello, .list-day-head, .list-trainer { letter-spacing: -0.02em !important; font-weight: 700 !important; }
-.section-kicker, .eyebrow { letter-spacing: 0 !important; font-weight: 600 !important; font-size: 0.85rem !important; color: var(--muted) !important; }
-.section-title { font-size: clamp(1.7rem, 5vw, 2.6rem) !important; line-height: 1.15 !important; }
-.auth-title { font-size: 1.35rem !important; line-height: 1.25 !important; margin-bottom: 14px !important; }
+.section-kicker, .eyebrow { letter-spacing: 0 !important; font-weight: 600 !important; font-size: 0.9rem !important; font-size-adjust: none !important; color: var(--muted) !important; }
+.section-title { font-size: clamp(1.7rem, 5vw, 2.6rem) !important; font-size-adjust: none !important; line-height: 1.15 !important; }
+.auth-title { font-size: 1.35rem !important; font-size-adjust: none !important; line-height: 1.25 !important; margin-bottom: 14px !important; }
 
 /* buttons: pills, never slanted */
 .btn, .btn:hover, .btn:active { transform: none !important; }
 .btn {
-  border-radius: 999px !important; font-family: var(--sans) !important; font-weight: 600 !important; font-size: 15px !important;
+  border-radius: 999px !important; font-family: var(--sans) !important; font-weight: 600 !important; font-size: 15px !important; font-size-adjust: none !important;
   line-height: 1.2 !important; letter-spacing: 0 !important; min-height: 48px; padding: 12px 22px !important; box-shadow: none !important; filter: none !important;
 }
 .btn-small { font-size: 14px !important; min-height: 40px !important; padding: 8px 16px !important; }
@@ -43,11 +49,13 @@ dialog::backdrop { background: rgba(10, 16, 13, 0.45) !important; backdrop-filte
   }
   dialog[open]::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 99px; background: var(--line); margin: -6px auto 14px; }
 }
+/* a pop-up that starts with a photo has no handle above it */
+@media (max-width: 760px) { .training-dialog[open]::before, .product-dialog[open]::before { display: none !important; } }
 @keyframes lu-sheet { from { transform: translateY(40px); opacity: 0.4; } to { transform: none; opacity: 1; } }
 
 /* bottom bar on a phone: four or five calm buttons, the open one in a soft pill */
 @media (max-width: 760px) {
-  .tabbar > a, .tabbar > button { font-family: var(--sans) !important; font-size: 11px !important; font-weight: 500 !important; letter-spacing: 0 !important; gap: 3px !important; }
+  .tabbar > a, .tabbar > button { font-family: var(--sans) !important; font-size: 11px !important; font-size-adjust: none !important; font-weight: 500 !important; letter-spacing: 0 !important; gap: 3px !important; }
   .tabbar .tab-book, .tabbar .tab-book.active { background: none !important; color: inherit !important; border: 0 !important; box-shadow: none !important; margin: 0 !important; }
   .tabbar svg { width: 21px !important; height: 21px !important; padding: 3px 16px; box-sizing: content-box; border-radius: 999px; filter: none !important; }
   .tabbar .active svg { background: var(--accent-soft, rgba(var(--accent-rgb), 0.14)); }
@@ -55,7 +63,7 @@ dialog::backdrop { background: rgba(10, 16, 13, 0.45) !important; backdrop-filte
 .brand-name, .brand, .hud .brand span { letter-spacing: -0.01em !important; font-weight: 800 !important; }
 .btn { padding: 12px 18px !important; }
 .slot, .time-chip, .day-pill { border-radius: 12px !important; }
-.brand-name { font-family: var(--sans) !important; font-size: 1.15rem !important; }
+.brand-name { font-family: var(--sans) !important; font-size: 1.15rem !important; font-size-adjust: none !important; }
 /* one calm line height for letters: no wide spacing, no glow behind text */
 body *:not(h1):not(h2):not(h3):not(svg):not(svg *) { letter-spacing: 0 !important; text-shadow: none !important; }
 .chat-send, .chat-send:hover, .chat-send:active { transform: none !important; border-radius: 999px !important; }
@@ -73,12 +81,43 @@ body *:not(h1):not(h2):not(h3):not(svg):not(svg *) { letter-spacing: 0 !importan
 /* the "new post" tile had the browser's own grey button colour: it follows the look now */
 .photo-add { background: var(--inset); border-radius: 16px !important; }
 
+/* no text under 12 px: the smallest labels of the old look */
+.filter-name, .status-chip, .hs-you, .hs-pod-lvl, .item-tag, .list-day-head em, .pay-tag, .chat-row-top time, .chat-meta,
+.chat-bot-tag, .ag-kind, .tm-photo span, .kind-tag, .mw-kind, .kind-photo-tag { font-size: 12px !important; font-size-adjust: none !important; }
+
+/* the filter above the trainings and the "today / tomorrow" label: pills, like every other choice */
+.class-filters .filter-tabs { border-radius: 999px !important; padding: 4px; gap: 2px; }
+.class-filters .filter-tabs button { border-radius: 999px !important; border: 0 !important; }
+.list-day-head em { border-radius: 999px !important; padding: 4px 10px !important; }
+
+/* the row of coach faces under "next free sessions": the faces keep their place, the text takes what is left */
+.quest-party { align-items: center; }
+.party-faces { flex: none; }
+.party-faces img { flex: none; border-radius: 999px !important; }
+#partyText { min-width: 0; }
+
+/* a coach card: the label with free hours leaves room for "Actief" next to it, and may take two lines */
+.team-spots { max-width: calc(100% - 128px); line-height: 1.3; border-radius: 14px !important; }
+
+/* the top bar on a phone: with the admin button there is no room for the name next to the logo */
+@media (max-width: 480px) {
+  .hud:has(.hud-admin) .brand-name { display: none; }
+}
+
+/* "picked for you": a long title never climbs under the label in the corner */
+.fy-class { padding-top: 46px; }
+/* the shop's category tiles: the name always fits, also "Supplementen" on a small phone */
+@media (max-width: 760px) { .cat-text b { font-size: clamp(0.95rem, 4.3vw, 1.2rem) !important; overflow-wrap: anywhere; } }
+/* admin: the small picture of a training has room for its two words */
+.tm-photo { width: 72px !important; height: 52px !important; }
+.tm-photo span { line-height: 1.15; }
+
 /* the wider letters need room: a long name in the chat list gives way, the hour stays whole */
 .chat-row-top { min-width: 0; }
 .chat-row-top b { min-width: 0; flex: 0 1 auto; }
 
 /* the button that switches the look: next to NL | EN */
-.theme-switch { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; font: inherit; font-family: var(--sans) !important; font-weight: 600;
+.theme-switch { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; font: inherit; font-family: var(--sans) !important; font-weight: 600; font-size-adjust: none !important;
   color: var(--muted); background: none; border: 0; border-radius: 999px; cursor: pointer; }
 .theme-switch:hover { color: var(--text); background: rgba(127, 127, 127, 0.12); }
 .theme-switch svg { width: 18px; height: 18px; flex: none; }
@@ -87,6 +126,17 @@ body *:not(h1):not(h2):not(h3):not(svg):not(svg *) { letter-spacing: 0 !importan
 @media (max-width: 760px) { .nav .theme-switch { margin: 12px 0 0 8px; } }
 .footer .theme-switch { padding: 2px 6px; font-size: inherit; }
 .footer .theme-switch svg { width: 15px; height: 15px; }
+
+/* Profile -> Settings -> Look: three choices next to each other, each with a dot in its own colours */
+.look-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.look-pick button { display: grid; justify-items: center; gap: 8px; padding: 14px 6px 12px; font: 600 0.9rem var(--sans); color: var(--muted);
+  background: var(--inset); border: 2px solid var(--line); border-radius: 16px; cursor: pointer; min-width: 0; }
+.look-pick button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
+.look-dot { display: block; width: 34px; height: 34px; border-radius: 999px; border: 2px solid rgba(127, 127, 127, 0.45); }
+.look-dark { background: linear-gradient(135deg, #17191d 50%, #f4f5f7 50%); }
+.look-light { background: linear-gradient(135deg, #f5f6f2 50%, #12261d 50%); }
+.look-midnight { background: linear-gradient(135deg, #171a2b 50%, #8e9bff 50%, #4fd8f5); }
+.look-note { margin: 8px 0 0; font-size: 0.85rem; }
 
 /* ===== The light look ===== */
 html[data-theme="light"] {
@@ -210,3 +260,58 @@ html[data-theme="light"] :is(h1, h2, h3) { text-shadow: none !important; }
 html[data-theme="light"] .xp-banner > span:not(.xp-rate) { background: #ffffff !important; color: var(--muted) !important; border: 1px solid var(--line) !important; }
 html[data-theme="light"] .xp-banner .xp-rate { color: #ffffff !important; }
 html[data-theme="light"] .step-no { color: #ffffff !important; }
+
+/* ===== The midnight look: deep indigo, a soft gradient from lavender blue to cyan ===== */
+html[data-theme="midnight"] {
+  --bg: #0d0f1a; --bg-rgb: 13, 15, 26; --bg-alt: #10121f; --panel: #171a2b; --panel-2: #20243a; --inset: #10121f; --line: #2e3350;
+  --text: #eef0fa; --muted: #a3a9c6;
+  --accent: #8e9bff; --accent-rgb: 142, 155, 255; --accent-dim: #6f7be0; --accent-dim-rgb: 111, 123, 224; --accent-deep: #2a2f55; --accent-hover: #a9b3ff;
+  --glow: linear-gradient(90deg, #8e9bff, #4fd8f5);   /* the main button, the XP bars, your own chat bubbles */
+  --btn2-bg: #20243a; --btn2-line: #6e76a6;
+  --tier-0: #4fe0c0; --tier-1: #5ab6ff; --tier-2: #9b8cff; --tier-3: #ff8f6b; --tier-4: #ff6ba8; --tier-5: #ffc857;
+  --level-rgb: 79, 224, 192;
+  --ok: #4fe0c0; --ok-rgb: 79, 224, 192; --gold: #ffb86b; --heart: #ff7aa8; --red: #ff6b7a;
+  --frame: rgba(142, 155, 255, 0.18); --shadow: 0 12px 32px rgba(4, 6, 18, 0.55); --shadow-sm: 0 4px 14px rgba(4, 6, 18, 0.4);
+  --photo-o: 0.34;   /* the photos of the gym stay, but faint: the indigo carries the page */
+}
+html[data-theme="midnight"][data-rank="1"] { --level-rgb: 90, 182, 255; }
+html[data-theme="midnight"][data-rank="2"] { --level-rgb: 155, 140, 255; }
+html[data-theme="midnight"][data-rank="3"] { --level-rgb: 255, 143, 107; }
+html[data-theme="midnight"][data-rank="4"] { --level-rgb: 255, 107, 168; }
+html[data-theme="midnight"][data-rank="5"] { --level-rgb: 255, 200, 87; }
+/* a soft glow of the two colours behind the page */
+html[data-theme="midnight"] body {
+  background: radial-gradient(70% 38% at 0% 0%, rgba(142, 155, 255, 0.16), transparent 70%),
+              radial-gradient(60% 34% at 100% 12%, rgba(79, 216, 245, 0.10), transparent 70%), var(--bg);
+  background-repeat: no-repeat;
+}
+html[data-theme="midnight"] .home-photo,
+html[data-theme="midnight"] .view-photo,
+html[data-theme="midnight"] .shop-hero .hero-bg { background-color: #0d0f1a; }
+/* the main button wears the gradient; the second button is indigo with a line you can see */
+html[data-theme="midnight"] .btn,
+html[data-theme="midnight"] .btn-primary,
+html[data-theme="midnight"] .btn-primary:hover { --btn-bg: var(--glow); --btn-fg: #0d0f1a; }
+html[data-theme="midnight"] .btn-ghost,
+html[data-theme="midnight"] .btn-ghost:hover { --btn-bg: #20243a; --btn-fg: var(--text); border: 1px solid #6e76a6 !important; }
+html[data-theme="midnight"] .btn-danger { --btn-bg: var(--red); --btn-fg: #0d0f1a; }
+html[data-theme="midnight"] .btn:hover { filter: brightness(1.08) !important; }
+/* the XP bars */
+html[data-theme="midnight"] .bar i,
+html[data-theme="midnight"] .xp-bar i,
+html[data-theme="midnight"] .xp-fill,
+html[data-theme="midnight"] .boot-bar i,
+html[data-theme="midnight"] .hx-bar i,
+html[data-theme="midnight"] .fy-bar i,
+html[data-theme="midnight"] .fy-lanes li.me .fy-track i { background: var(--glow) !important; box-shadow: 0 0 12px rgba(111, 170, 250, 0.35) !important; }
+/* the chat: your own words in the gradient */
+html[data-theme="midnight"] .chat-msg.mine p { background: linear-gradient(135deg, #8e9bff, #4fd8f5) !important; color: #0d0f1a !important; box-shadow: none !important; }
+html[data-theme="midnight"] .chat-send { background: var(--glow) !important; color: #0d0f1a !important; box-shadow: none !important; }
+/* the bottom bar and the top bar: indigo glass */
+html[data-theme="midnight"] .tabbar { background: rgba(13, 15, 26, 0.96) !important; }
+html[data-theme="midnight"] .tabbar .active svg { background: rgba(142, 155, 255, 0.18) !important; }
+html[data-theme="midnight"] dialog::backdrop { background: rgba(6, 8, 20, 0.6) !important; }
+html[data-theme="midnight"] input.switch:checked { background: var(--glow) !important; border-color: transparent !important; }
+html[data-theme="midnight"] input.switch:checked::after { background: #0d0f1a !important; }
+html[data-theme="midnight"] .nav-shop { background: var(--gold) !important; color: #0d0f1a !important; border-color: transparent !important; }
+
