@@ -113,6 +113,9 @@
 .session-row img { width: 48px; height: 48px; object-fit: cover; object-position: center 20%; }
 .session-row p { margin: 0; }
 .session-trainer { font-weight: 700; margin-bottom: 2px !important; }
+/* a session card says one thing per line: when, what and where, what it costs, what to know */
+.session-when { margin: 2px 0 !important; font-weight: 600; color: var(--text); }
+.session-fine { font-size: 0.85rem; overflow-wrap: anywhere; }
 
 /* Trainer application */
 .application-panel.pending { border-color: var(--gold); }

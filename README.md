@@ -71,8 +71,38 @@ The top bar on a narrow phone: the menu button always keeps its size. The bar fi
 items (400 px and narrower), then the name next to the logo (388 px and narrower, and up to 480 px where the bag or
 the admin button is in the bar).
 
+## The bar at the bottom and your profile (phones)
+The bar has five tabs; two of them depend on who looks (`initTabBar` in `game.js`, `paintBar`):
+
+| | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| A visitor | For you | Home | Chat | Book | Scores |
+| A member | For you | Discover | Chat | Book | **Profile** |
+| A coach | For you | Discover | Chat | Book | **Coach** (with the number that waits) |
+
+- **Profile** opens `profile.html#overview`: your sessions, because that is what people look for. The high scores
+  stay reachable from "Your race" on For you and from the jump link "Scores" in Discover.
+- **Coach** opens `profile.html#coach`. On a phone the coach panel is a page of its own: no top block and no row of
+  profile tabs above it (`body.mp-coach`, `member.css`), and its four parts (to do, agenda, my hours, earnings) are
+  two rows of two buttons, all in view. A coach reaches his own profile with his photo in the top bar or "My profile"
+  in the menu. On a computer Coach stays a tab of the profile.
+- **The tabs of the profile** are called Page, Sessions, Progress and Settings (short, so the four fit a phone
+  without one being cut off).
+- **The top block of the profile** (photo, level, XP, "Share my card") shows in full only on the tab Page; on the
+  other tabs it is a slim strip with the photo, the name and the level (`body.mp-slim`), so the content starts
+  right away. A computer always shows it in full.
+- **A session card** says one thing per line: who and the status, when, what and where, what it costs and how you
+  pay, and what to know (free cancellation until …).
+- Until the account is loaded, the browser's memory of the last visit decides the bar (`levelup.fy`: "1" a member,
+  "c" a coach), so it does not change shape while loading.
+- Small things that came with it: the high scores say "4e, 5e" in Dutch; the labels "Level 4 ·" and "Level 5 ·" are
+  hidden above Scores and Book on a phone; the mascot's speech bubble on For you has its own line above your name
+  (the label "For you" steps aside while he talks); the hours in the booking list fit their boxes.
+
 ## Phones
-- **Five pages next to each other**, with a bar at the bottom: **For you · Home · Chat · Book · Scores**. Tap one, or
+- **Five pages next to each other**, with a bar at the bottom: **For you · Home · Chat · Book · Scores** (the
+  fifth tab is Profile for a member and Coach for a coach, see above; Scores then stays a page you reach by a link
+  or a swipe). Tap one, or
   swipe sideways: **the page follows your finger** and its neighbour comes along; let go past a third of the screen (or
   flick) and it slides on, else it springs back. All five are parts of `index.html` (only that part shows,
   `html[data-view]`). Book and Scores are sections of the home page that show only on their own tab (see "Home and

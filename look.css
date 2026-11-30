@@ -135,6 +135,19 @@ body *:not(h1):not(h2):not(h3):not(svg):not(svg *) { letter-spacing: 0 !importan
 .time-chip { font-family: var(--sans) !important; font-size: 15px !important; font-size-adjust: none !important; line-height: 1.2 !important;
   letter-spacing: 0 !important; border-radius: 12px !important; padding: 0 2px !important; }
 @media (max-width: 340px) { .time-chip { font-size: 14px !important; } .list-times { gap: 6px !important; } }
+/* The coach panel on a phone: its four parts (to do, agenda, hours, earnings) as two rows of two, all in view, where
+   the fourth used to hang off the screen. It no longer sticks to the top there: two rows would take too much room. */
+@media (max-width: 480px) {
+  .coach-tabs { position: static !important; display: grid !important; grid-template-columns: 1fr 1fr; overflow: visible !important; margin-inline: 0 !important; border-radius: 16px !important; }
+  .coach-tabs button { padding: 10px 8px !important; border-radius: 12px !important; }
+}
+/* a session card on a phone: the photo at the top, next to the name */
+@media (max-width: 640px) { .session-row { align-items: start !important; } .session-row img, .session-row > .avatar { margin-top: 2px; } }
+/* the tabs of your profile on a phone: four short names next to each other, each as wide as it needs */
+@media (max-width: 760px) {
+  .page-tabs-inner { gap: 0 !important; }
+  .page-tab { padding-left: 10px !important; padding-right: 10px !important; }
+}
 .fy-class { padding-top: 46px; }
 /* the shop's category tiles: the name always fits, also "Supplementen" on a small phone */
 @media (max-width: 760px) { .cat-text b { font-size: clamp(0.95rem, 4.3vw, 1.2rem) !important; overflow-wrap: anywhere; } }

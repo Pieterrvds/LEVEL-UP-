@@ -1196,7 +1196,8 @@ const HS_CONFETTI = (() => {
 })();
 const HS_ROW_COLORS = ["#4dd4ff", "#ff7eb6", "#7cff6b", "#ffd23f", "#b46cff"];
 const HS_TIER_COLORS = ["#5ee6a8", "#5ab0ff", "#b18cff", "#ff9a4d", "#ff6b9d", "#ffcf5a"]; // Rookie … Legend
-const ordinal = (n) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "TH" : ["TH", "ST", "ND", "RD"][n % 10] || "TH"}`;
+// 4TH in English; Dutch has one ending ("4e"), so it is written here and not looked up in i18n-nl.js
+const ordinal = (n) => (window.LEVELUP_LANG === "nl" ? `${n}e` : `${n}${n % 100 >= 11 && n % 100 <= 13 ? "TH" : ["TH", "ST", "ND", "RD"][n % 10] || "TH"}`);
 
 // Player of the Month: last month's winner of the "This month" board (crowned on the 1st)
 const potmTag = (r) => r.potm ? ` <span class="hs-potm-tag" title="Player of the Month">👑 POTM</span>` : "";

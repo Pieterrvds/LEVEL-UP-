@@ -136,3 +136,26 @@
 @media (max-width: 760px) {
   body.has-tabbar .member-main { padding-bottom: calc(var(--tabbar-h) + 12px); }
 }
+/* Phones, your own profile: the big top block (photo, level, XP, "Share my card") only on the tab "Page". On the
+   other tabs (profile.js sets body.mp-slim) it is a slim strip, so what you came for is on screen at once. */
+@media (max-width: 760px) {
+  body.mp-slim .mp-hero { padding-bottom: 6px; }
+  body.mp-slim .mp-cover { height: 12px; border-bottom: 0; background: none; }
+  body.mp-slim .mp-hero-in { margin-top: 0; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; }
+  body.mp-slim .mp-avatar { width: 44px; height: 44px; font-size: 1.15rem; border-width: 2px; box-shadow: 0 0 0 2px var(--tier); }
+  body.mp-slim .mp-avatar-wrap > .coach-light { left: 0; top: 0; }
+  body.mp-slim .avatar-edit-btn, body.mp-slim .mp-kicker, body.mp-slim .mp-xp-bar, body.mp-slim .mp-xp, body.mp-slim .mp-chips,
+  body.mp-slim .mp-actions, body.mp-slim #mpError:empty { display: none; }
+  body.mp-slim .mp-id { padding: 0; }
+  body.mp-slim .mp-name { margin: 0 0 2px; font-size: 1.15rem !important; line-height: 1.2; text-shadow: none; }
+  body.mp-slim .mp-rank { margin: 0; gap: 8px; }
+  body.mp-slim .mp-rank b { font-size: 0.9rem; }
+}
+/* Phones, a coach: the coach panel is reached with the Coach tab in the bar at the bottom and is a page of its own:
+   no top block and no row of profile tabs above it (profile.js sets body.mp-coach). The row itself no longer
+   carries "Coach" on a phone, so its four tabs fit. A computer keeps Coach as a tab of the profile. */
+@media (max-width: 760px) {
+  .page-tab[data-page-tab="coach"] { display: none; }
+  body.mp-coach #mpHero, body.mp-coach #profileTabs { display: none; }
+  body.mp-coach #profileRoot { padding-top: 28px; }
+}

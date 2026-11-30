@@ -3309,6 +3309,17 @@ body.fy-open #mpHero { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .fy-bar i, .fy-heart { transition: none; } }
 
+/* Phones: Scores and Book are pages of their own, so "Level 4 ·" and "Level 5 ·" above them say nothing there
+   (on a computer they are steps of the one long page) */
+@media (max-width: 760px) { #scores > .container > .section-kicker, #schedule > .container > .section-kicker { display: none; } }
+/* Phones, "For you": the mascot's speech bubble has a line of its own above your name. The label "For you" stands
+   there while he is quiet and steps aside when he talks, so nothing jumps and nothing is covered. */
+@media (max-width: 760px) {
+  .fy-page .fy-hello > .fy-k { min-height: 44px; margin-bottom: 6px; align-items: flex-start; transition: opacity 0.2s; }
+  .fy-page .fy-hello:has(.fy-bubble.in) > .fy-k { opacity: 0; }
+  .fy-page .fy-hello .fy-bubble { max-width: calc(100% - 122px); max-height: 46px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+}
+
 /* ---------- Home and Discover (phones) ----------
    Book and Scores are pages of their own in the bar at the bottom, so the home page no longer repeats them there
    (see the list of hidden parts under "Phones: five pages"). What the Home tab is depends on who looks:

@@ -132,16 +132,19 @@ function renderSessions() {
     else if (CHARGED.includes(b.status)) note = "Charged in full";
     else if (b.status === "expired") note = b.payMethod === "online" && b.payStatus === "unpaid" ? "Payment not completed · no costs" : "Not confirmed in time · no costs";
     else if (b.status === "awaiting_payment") note = "Finish the payment to send the request";
-    const payText = LevelUp.payLabel(b);
-    if (payText && !["awaiting_payment"].includes(b.status)) note = note ? `${note} · ${payText}` : payText;
-    const price = ["declined", "expired"].includes(b.status) ? "" : ` · ${esc(LevelUp.priceLabel(b))}`;
+    // one fact per line: when, what and where, what it costs and how you pay, then what to know (cancelling …)
+    const payText = ["awaiting_payment"].includes(b.status) ? "" : LevelUp.payLabel(b);
+    const price = ["declined", "expired"].includes(b.status) ? "" : esc(LevelUp.priceLabel(b));
+    const priceLine = [price, payText].filter(Boolean).join(" · ");
     return `
       <li class="session-row" style="--c:${trainer.color}">
         <img src="${trainer.img}" alt="" data-coach="${trainer.id}">
         <div>
           <p class="session-trainer">${esc(trainer.name)} ${statusChip(b.status)}${b.series ? ` <span class="weekly-chip">🔁 Weekly</span>` : ""}</p>
-          <p class="muted">${LevelUp.formatSlot(b.date, b.hour)}${price}${note ? ` · ${note}` : ""}</p>
+          <p class="session-when">${LevelUp.formatSlot(b.date, b.hour).replace("–", "\u2060–\u2060")}</p>${/* the hours stay together on one line */""}
           ${b.place ? `<p class="muted session-where"><span ${b.what === "Personal training" ? "" : "data-no-i18n"}>${esc(b.what || "Personal training")}</span> · <span data-no-i18n>📍 ${esc(b.place)}</span></p>` : ""}
+          ${priceLine ? `<p class="muted session-fine">${priceLine}</p>` : ""}
+          ${note ? `<p class="muted session-fine">${note}</p>` : ""}
           ${b.movedFrom && open ? `<p class="moved-note">📅 <span>Moved by your trainer</span> · <span>was ${esc(b.movedFrom)}</span></p>` : ""}
         </div>
         <div class="session-actions">${side}</div>
@@ -199,8 +202,8 @@ function renderMyClasses(player) {
     const [label, cls] = CLASS_STATUS[status] || [status, ""];
     const started = LevelUp.classStarted(c);
     const pay = LevelUp.classPayLabel(m);
+    const when = `${c.day.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}, ${c.time}`;
     const notes = [
-      `${c.day.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })} ${c.time}`,
       m.status === "waitlist" ? `#${m.waitPos} on the waitlist` : `${c.taken}/${c.capacity} places`,
       c.status === "cancelled" && c.cancelReason ? `“${esc(c.cancelReason)}”` : "",
       ["booked"].includes(m.status) && !started ? (LevelUp.isClassLateCancel(c) ? "Signing out now is charged" : `Free sign-out until ${fmtDeadline(c.freeCancelUntil)}`) : "",
@@ -218,7 +221,8 @@ function renderMyClasses(player) {
         ${t?.img ? `<img src="${t.img}" alt="" data-coach="${t.id}">` : `<span class="avatar" aria-hidden="true">👥</span>`}
         <div>
           <p class="session-trainer">👥 ${esc(c.title)} <span class="status-chip ${cls}">${label}</span></p>
-          <p class="muted">${esc(t?.short || "")} · ${notes}</p>
+          <p class="session-when">${when}</p>
+          <p class="muted session-fine">${[esc(t?.short || ""), notes].filter(Boolean).join(" · ")}</p>
         </div>
         <div class="session-actions">${actions}</div>
       </li>`;
@@ -1163,7 +1167,8 @@ function render() {
     tabBar.dataset.html = "";
     if (pagePane) pagePane.hidden = false;
     if (fyPane) fyPane.hidden = true;
-    document.body.classList.remove("fy-open");
+    document.body.classList.remove("fy-open", "mp-slim", "mp-coach");
+    document.dispatchEvent(new CustomEvent("levelup:profiletab", { detail: "" }));
     return;
   }
   const p = LevelUp.progress(player.xp);
@@ -1224,6 +1229,12 @@ function render() {
 // "My page" is what member.js drew under the tabs; the other tabs are the panels in here
 function showTab(id) {
   state.tab = id;
+  // phones: the big top block (photo, level, card) only on "Page"; the other tabs get a slim strip (profile.css)
+  document.body.classList.toggle("mp-slim", id !== "page" && id !== "foryou");
+  // phones: the coach panel is a page of its own (the Coach tab in the bar at the bottom), without the top block and
+  // the row of tabs of the profile (member.css)
+  document.body.classList.toggle("mp-coach", id === "coach");
+  document.dispatchEvent(new CustomEvent("levelup:profiletab", { detail: id })); // the bar at the bottom lights its tab
   LevelUp.showPageTab(root, id);
   LevelUp.showPageTab(tabBar, id);
   root.hidden = id === "page" || id === "foryou";
@@ -1262,8 +1273,8 @@ function profileTabs(player) {
   const needsSetup = !LevelUp.healthValid() ? 1 : 0;
   return [
     fyPane && !PHONE.matches && { id: "foryou", label: "For you" },
-    { id: "page", label: "My page" },
-    { id: "overview", label: "My sessions" },
+    { id: "page", label: "Page" },          // short names: four tabs fit a phone without cutting one off
+    { id: "overview", label: "Sessions" },
     LevelUp.isTrainer() && { id: "coach", label: "Coach", badge: requests + toSettle },
     { id: "rewards", label: "Progress", badge: LevelUp.availableVouchers(player).length ? `🎁 ${LevelUp.availableVouchers(player).length}` : 0 },
     { id: "me", label: "Settings", badge: needsSetup ? "!" : 0 }

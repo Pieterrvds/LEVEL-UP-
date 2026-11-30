@@ -2568,6 +2568,7 @@
   "For you": "Voor jou",
   // The home page on a phone: "Discover" for who is logged in, and the pointers to Book and Scores for a visitor
   "Discover": "Ontdek",
+  "Page": "Pagina",
   "Trainings, coaches and how LEVEL-UP works.": "Trainingen, coaches en hoe LEVEL-UP werkt.",
   "On this page": "Op deze pagina",
   "Pick a free hour with your trainer.": "Kies een vrij uur bij je trainer.",

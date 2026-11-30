@@ -3065,7 +3065,7 @@ const LevelUp = (() => {
     // Logged in: on a phone the app opens on your own start screen ("For you"). Remembered like the colour, so the
     // next visit starts there at once (the script in the <head> of index.html reads it).
     try {
-      if (player) localStorage.setItem("levelup.fy", "1");
+      if (player) localStorage.setItem("levelup.fy", player.trainerId ? "c" : "1"); // "c": a coach (the bar at the bottom)
       else localStorage.removeItem("levelup.fy");
     } catch {}
     // The same for the look of the home page on a phone: logged in, the Home tab is "Discover" (html[data-member],
@@ -4209,7 +4209,8 @@ const LevelUp = (() => {
     book: '<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3v3H8z"/>',
     scores: '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8M9 17h6"/>',
     profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/>',
-    discover: '<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/>'
+    discover: '<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/>',
+    coach: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/>'
   };
   const tabIcon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">${TAB_ICONS[name]}</svg>`;
 
@@ -4558,19 +4559,55 @@ const LevelUp = (() => {
     document.body.appendChild(bar);
     document.body.classList.add("has-tabbar");
     tabBar = bar;
-    // Logged in, the Home tab is "Discover" (a compass): the pitch is for visitors, a member's start is "For you".
-    // Until the account is loaded the browser's memory of the last visit decides, as for the start screen.
-    try { if (!isReady && localStorage.getItem("levelup.fy")) docRoot.dataset.member = "1"; } catch {}
-    const homeTab = bar.querySelector('[data-tab="home"]');
-    let homeAs = null;
-    const paintHomeTab = () => {
-      const as = docRoot.dataset.member ? "discover" : "home";
-      if (as === homeAs) return;
-      homeAs = as;
-      homeTab.innerHTML = `${tabIcon(as)}<span>${as === "discover" ? "Discover" : "Home"}</span>`;
+    // Who looks decides two tabs. The Home tab: "Discover" (a compass) once logged in, because the pitch is for
+    // visitors and a member starts on "For you". The fifth tab: Scores for a visitor, Profile (it opens on your
+    // sessions) for a member, Coach (the coach panel, with what is waiting) for a trainer. Until the account is
+    // loaded the browser's memory of the last visit decides ("levelup.fy"), as for the start screen.
+    const barFor = () => {
+      if (player) return player.trainerId ? "coach" : "member";
+      if (isReady && !session) return "visitor";
+      let seen = "";
+      try { seen = localStorage.getItem("levelup.fy") || ""; } catch {}
+      return seen === "c" ? "coach" : seen ? "member" : "visitor";
     };
-    paintHomeTab();
-    document.addEventListener("levelup:change", paintHomeTab);
+    const coachTodo = () => {
+      if (!isTrainer()) return 0;
+      const now = new Date();
+      return oneRowPerSeries(coachBookings.filter((b) => b.status === "pending" && slotStart(b.date, b.hour) > now)).length
+        + coachBookings.filter((b) => canSettle(b)).length;
+    };
+    const homeTab = bar.querySelector('[data-tab="home"]');
+    const lastTab = bar.lastElementChild;
+    let barAs = "", barCount = -1, ownTab = "";
+    const paintBar = () => {
+      const as = barFor();
+      const count = as === "coach" ? coachTodo() : 0;
+      if (as === barAs && count === barCount) return;
+      if (as !== "visitor") docRoot.dataset.member = "1";
+      if (as !== barAs) homeTab.innerHTML = `${tabIcon(as === "visitor" ? "home" : "discover")}<span>${as === "visitor" ? "Home" : "Discover"}</span>`;
+      barAs = as; barCount = count;
+      if (as === "coach") {
+        lastTab.dataset.tab = "coach"; lastTab.href = "profile.html#coach";
+        lastTab.innerHTML = `${tabIcon("coach")}<span>Coach</span>${count ? `<i class="chat-badge">${count}</i>` : ""}`;
+      } else if (as === "member") {
+        lastTab.dataset.tab = "profile"; lastTab.href = "profile.html#overview";
+        lastTab.innerHTML = `${tabIcon("profile")}<span>Profile</span>`;
+      } else {
+        lastTab.dataset.tab = "scores"; lastTab.href = link("scores");
+        lastTab.innerHTML = `${tabIcon("scores")}<span>Scores</span>`;
+      }
+      markOwn();
+    };
+    // on your own profile the tab that leads there is lit: Profile always, Coach while the coach panel is open
+    const markOwn = () => {
+      if (onIndex) { markTab(); return; }
+      const on = lastTab.dataset.tab === "profile" ? Boolean(ownTab) : lastTab.dataset.tab === "coach" && ownTab === "coach";
+      lastTab.classList.toggle("active", on);
+      if (on) lastTab.setAttribute("aria-current", "page"); else lastTab.removeAttribute("aria-current");
+    };
+    document.addEventListener("levelup:profiletab", (event) => { ownTab = event.detail || ""; markOwn(); });
+    paintBar();
+    document.addEventListener("levelup:change", paintBar);
 
     // Profile in the menu (phones), first in the list
     const nav = document.getElementById("nav");
@@ -4609,6 +4646,8 @@ const LevelUp = (() => {
     bar.addEventListener("click", (event) => {
       const tab = event.target.closest("[data-tab]");
       if (!tab) return;
+      // Profile and Coach are tabs of profile.html: a plain link (already there: profile.js follows the #hash)
+      if (!VIEWS.includes(tab.dataset.tab)) return;
       // on index.html the page slides there; the other pages just open it
       if (!onIndex || !PHONE.matches) return;
       event.preventDefault();
