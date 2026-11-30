@@ -1,0 +1,212 @@
+/* =========================================================
+   LEVEL-UP look: the shapes of LEVEL-UP movement on this site
+   - Always (dark, the standard): pill buttons, one font (Inter) without capitals or slant, round labels and photos,
+     pop-ups that slide up from the bottom on a phone, a calm bottom bar. Loaded after every other stylesheet, so it
+     wins where an older rule still says otherwise (hence the !important).
+   - html[data-theme="light"]: the light colours of LEVEL-UP movement, no photos behind text. Chosen with the sun/moon
+     button next to NL | EN or in Profile -> Settings -> Look; remembered per browser ("levelup.theme", look.js).
+   ========================================================= */
+:root { --display: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --skew: 0deg; --radius: 12px; }
+body *:not(svg):not(svg *) { font-style: normal !important; text-transform: none !important; font-size-adjust: none !important; }
+h1, h2, h3, .section-title, .title, .auth-title, .fy-hello, .list-day-head, .list-trainer { letter-spacing: -0.02em !important; font-weight: 700 !important; }
+.section-kicker, .eyebrow { letter-spacing: 0 !important; font-weight: 600 !important; font-size: 0.85rem !important; color: var(--muted) !important; }
+.section-title { font-size: clamp(1.7rem, 5vw, 2.6rem) !important; line-height: 1.15 !important; }
+.auth-title { font-size: 1.35rem !important; line-height: 1.25 !important; margin-bottom: 14px !important; }
+
+/* buttons: pills, never slanted */
+.btn, .btn:hover, .btn:active { transform: none !important; }
+.btn {
+  border-radius: 999px !important; font-family: var(--sans) !important; font-weight: 600 !important; font-size: 15px !important;
+  line-height: 1.2 !important; letter-spacing: 0 !important; min-height: 48px; padding: 12px 22px !important; box-shadow: none !important; filter: none !important;
+}
+.btn-small { font-size: 14px !important; min-height: 40px !important; padding: 8px 16px !important; }
+.btn svg { transform: none !important; }
+
+/* labels, chips, avatars: round */
+.badge, .tag, .xp-chip, .rank-badge, .status-chip, .step-no, .chip, .pill { border-radius: 999px !important; transform: none !important; }
+.badge *, .tag *, .xp-chip *, .rank-badge *, .status-chip * { transform: none !important; }
+.avatar, .avatar.xl, .coach-avatar, .chat-avatar { border-radius: 999px !important; }
+input, select, textarea { border-radius: 12px !important; }
+
+/* cards */
+.pixel-frame, .panel, .tile, .class-card, .team-card, .xp-board, .quest-board, .hq-card, .contact-form, .high-scores, .fy-card, .list-day, .switch-row { border-radius: 16px !important; }
+
+/* pop-ups: a sheet from the bottom on a phone, a calm window on a computer */
+dialog { border-radius: 16px !important; }
+.dialog-close { border-radius: 999px !important; border: 0 !important; background: transparent !important; width: 40px !important; height: 40px !important; }
+dialog::backdrop { background: rgba(10, 16, 13, 0.45) !important; backdrop-filter: blur(2px); }
+@media (max-width: 760px) {
+  dialog[open] {
+    margin: auto 0 0 !important; width: 100% !important; max-width: 100% !important; max-height: 88vh !important;
+    border-radius: 20px 20px 0 0 !important; padding-bottom: max(20px, env(safe-area-inset-bottom)) !important;
+    animation: lu-sheet 0.22s ease-out !important;
+  }
+  dialog[open]::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 99px; background: var(--line); margin: -6px auto 14px; }
+}
+@keyframes lu-sheet { from { transform: translateY(40px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+
+/* bottom bar on a phone: four or five calm buttons, the open one in a soft pill */
+@media (max-width: 760px) {
+  .tabbar > a, .tabbar > button { font-family: var(--sans) !important; font-size: 11px !important; font-weight: 500 !important; letter-spacing: 0 !important; gap: 3px !important; }
+  .tabbar .tab-book, .tabbar .tab-book.active { background: none !important; color: inherit !important; border: 0 !important; box-shadow: none !important; margin: 0 !important; }
+  .tabbar svg { width: 21px !important; height: 21px !important; padding: 3px 16px; box-sizing: content-box; border-radius: 999px; filter: none !important; }
+  .tabbar .active svg { background: var(--accent-soft, rgba(var(--accent-rgb), 0.14)); }
+}
+.brand-name, .brand, .hud .brand span { letter-spacing: -0.01em !important; font-weight: 800 !important; }
+.btn { padding: 12px 18px !important; }
+.slot, .time-chip, .day-pill { border-radius: 12px !important; }
+.brand-name { font-family: var(--sans) !important; font-size: 1.15rem !important; }
+/* one calm line height for letters: no wide spacing, no glow behind text */
+body *:not(h1):not(h2):not(h3):not(svg):not(svg *) { letter-spacing: 0 !important; text-shadow: none !important; }
+.chat-send, .chat-send:hover, .chat-send:active { transform: none !important; border-radius: 999px !important; }
+.chat-send svg { transform: none !important; }
+.chat-msg p { border-radius: 18px !important; }
+.chat-msg.mine p { border-bottom-right-radius: 6px !important; }
+.chat-msg:not(.mine) p { border-bottom-left-radius: 6px !important; }
+
+/* round where the old look was square: the big profile photo, the chips of the shop, the shop and language buttons */
+.mp-avatar { border-radius: 999px !important; }
+.mp-avatar-wrap .avatar-edit-btn { right: 2px !important; bottom: 2px !important; border-radius: 999px !important; }
+.xp-banner > span, .xp-banner .sale-chip, .nav-shop, .week-btn { border-radius: 999px !important; }
+.lang-switch button { border-radius: 999px !important; padding: 4px 10px !important; }
+.hs-pod-av, .hs-pod-av img, .hs-face, .hs-name i { border-radius: 999px !important; }
+/* the "new post" tile had the browser's own grey button colour: it follows the look now */
+.photo-add { background: var(--inset); border-radius: 16px !important; }
+
+/* the wider letters need room: a long name in the chat list gives way, the hour stays whole */
+.chat-row-top { min-width: 0; }
+.chat-row-top b { min-width: 0; flex: 0 1 auto; }
+
+/* the button that switches the look: next to NL | EN */
+.theme-switch { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; font: inherit; font-family: var(--sans) !important; font-weight: 600;
+  color: var(--muted); background: none; border: 0; border-radius: 999px; cursor: pointer; }
+.theme-switch:hover { color: var(--text); background: rgba(127, 127, 127, 0.12); }
+.theme-switch svg { width: 18px; height: 18px; flex: none; }
+.nav .theme-switch { font-size: 0.85rem; }
+@media (min-width: 761px) { .hud .theme-switch span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .hud .theme-switch { padding: 8px; } }
+@media (max-width: 760px) { .nav .theme-switch { margin: 12px 0 0 8px; } }
+.footer .theme-switch { padding: 2px 6px; font-size: inherit; }
+.footer .theme-switch svg { width: 15px; height: 15px; }
+
+/* ===== The light look ===== */
+html[data-theme="light"] {
+  --bg: #f5f6f2; --bg-rgb: 245, 246, 242; --bg-alt: #eef0ea; --panel: #ffffff; --panel-2: #f1f3ee; --inset: #eceee8; --line: #e1e5de;
+  --text: #13211b; --muted: #5a6760;
+  --accent: #12261d; --accent-rgb: 18, 38, 29; --accent-dim: #2b4a3c; --accent-dim-rgb: 43, 74, 60; --accent-deep: #dfe9e2; --accent-hover: #13211b;
+  --accent-soft: #dcf3e7; --btn2-bg: #ffffff; --btn2-line: #d5dbd2;
+  --tier-0: #1fb877; --tier-1: #2f80ed; --tier-2: #7c5ce6; --tier-3: #e8772e; --tier-4: #df4f8a; --tier-5: #c99700;
+  --ok: #1fb877; --ok-rgb: 31, 184, 119; --gold: #b7860b; --heart: #e0457b; --red: #d64545;
+  --frame: #e1e5de; --shadow: 0 10px 30px rgba(19, 33, 27, 0.10); --shadow-sm: 0 1px 2px rgba(19, 33, 27, 0.06), 0 2px 8px rgba(19, 33, 27, 0.04);
+  --photo-o: 0; color-scheme: light;
+}
+html[data-theme="light"] body { background: var(--bg) !important; color: var(--text); }
+html[data-theme="light"] /* no photos behind text */
+.view-photo::before,
+html[data-theme="light"] .home-photo::before,
+html[data-theme="light"] .hero-bg::before,
+html[data-theme="light"] .hero::before { display: none !important; }
+html[data-theme="light"] .section-alt { background: var(--bg-alt) !important; }
+html[data-theme="light"] .hud,
+html[data-theme="light"] .hud.scrolled::before,
+html[data-theme="light"] .hud::before { background: rgba(245, 246, 242, 0.92) !important; }
+html[data-theme="light"] .hud { border-bottom: 1px solid var(--line) !important; backdrop-filter: blur(8px); }
+html[data-theme="light"] .xp-track { background: var(--inset) !important; }
+html[data-theme="light"] .xp-fill { box-shadow: none !important; }
+html[data-theme="light"] /* cards: white with a hairline and a soft shadow */
+.pixel-frame,
+html[data-theme="light"] .panel,
+html[data-theme="light"] .tile,
+html[data-theme="light"] .class-card,
+html[data-theme="light"] .team-card,
+html[data-theme="light"] .xp-board,
+html[data-theme="light"] .quest-board,
+html[data-theme="light"] .hq-card,
+html[data-theme="light"] .contact-form,
+html[data-theme="light"] .high-scores,
+html[data-theme="light"] .fy-card,
+html[data-theme="light"] .list-day,
+html[data-theme="light"] dialog {
+  background: var(--panel) !important; border: 1px solid var(--line) !important; box-shadow: var(--shadow-sm) !important; color: var(--text);
+}
+html[data-theme="light"] .switch-row { background: var(--panel-2) !important; border: 0 !important; }
+html[data-theme="light"] /* buttons: dark green is the main one,
+html[data-theme="light"] white with a line is the second */
+.btn { --btn-bg: var(--accent); --btn-fg: #ffffff; border: 1px solid transparent !important; }
+html[data-theme="light"] .btn-primary,
+html[data-theme="light"] .btn-primary:hover { --btn-bg: #12261d; --btn-fg: #ffffff; }
+html[data-theme="light"] .btn-ghost,
+html[data-theme="light"] .btn-ghost:hover { --btn-bg: #ffffff; --btn-fg: var(--text); border-color: var(--btn2-line) !important; }
+html[data-theme="light"] .btn-danger { --btn-bg: #fbe6e6; --btn-fg: #b42f2f; }
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea { background: #ffffff !important; color: var(--text) !important; border: 1px solid var(--line) !important; }
+html[data-theme="light"] .tabbar { background: #ffffff !important; border-top: 1px solid var(--line) !important; }
+html[data-theme="light"] .tabbar > a,
+html[data-theme="light"] .tabbar > button { color: var(--muted) !important; }
+html[data-theme="light"] .tabbar .active { color: #0a6540 !important; }
+html[data-theme="light"] .tabbar .active svg { background: #dcf3e7 !important; }
+html[data-theme="light"] .dialog-close { color: var(--muted) !important; }
+html[data-theme="light"] .dialog-close:hover { background: var(--inset) !important; }
+html[data-theme="light"] /* on the dark main colour: white text (the old site put black text on its white accent) */
+.slot.mine,
+html[data-theme="light"] .slot.class-mine,
+html[data-theme="light"] .time-chip.mine,
+html[data-theme="light"] .time-chip.done,
+html[data-theme="light"] .pl-head.today,
+html[data-theme="light"] .goal-picker input:checked + span,
+html[data-theme="light"] .class-flag,
+html[data-theme="light"] .pay-tag,
+html[data-theme="light"] .hx-buy,
+html[data-theme="light"] .hx-slots span.picked,
+html[data-theme="light"] .book-steps li.now b,
+html[data-theme="light"] .ct-quick .q-call,
+html[data-theme="light"] .ct-quick .q-route,
+html[data-theme="light"] .avatar-edit-btn,
+html[data-theme="light"] .coach-tabs button[aria-selected="true"],
+html[data-theme="light"] .fy-bubble[data-help="1"],
+html[data-theme="light"] .hx-coach::after,
+html[data-theme="light"] .review-admin-face { color: #ffffff !important; }
+html[data-theme="light"] .day-pill.on { color: #ffffff !important; background: var(--accent) !important; }
+html[data-theme="light"] .day-pill.on * { color: #ffffff !important; }
+html[data-theme="light"] .time-chip.mine::after,
+html[data-theme="light"] .time-chip.done::after { color: var(--accent) !important; background: #ffffff !important; }
+html[data-theme="light"] /* tab groups: a grey track,
+html[data-theme="light"] the chosen tab a white pill (as in LEVEL-UP movement) */
+.auth-tabs,
+html[data-theme="light"] .fy-tabs,
+html[data-theme="light"] .hs-seasons,
+html[data-theme="light"] .lang-switch,
+html[data-theme="light"] .coach-tabs { background: var(--inset) !important; border: 0 !important; border-radius: 999px !important; padding: 4px !important; }
+html[data-theme="light"] .auth-tabs button,
+html[data-theme="light"] .fy-tabs button,
+html[data-theme="light"] .hs-seasons button,
+html[data-theme="light"] .lang-switch button,
+html[data-theme="light"] .coach-tabs button { border-radius: 999px !important; border: 0 !important; color: var(--muted) !important; background: transparent !important; }
+html[data-theme="light"] .auth-tabs button[aria-selected="true"],
+html[data-theme="light"] .fy-tabs button[aria-selected="true"],
+html[data-theme="light"] .hs-seasons button[aria-selected="true"],
+html[data-theme="light"] .lang-switch button[aria-pressed="true"],
+html[data-theme="light"] .coach-tabs button[aria-selected="true"] {
+  color: var(--text) !important; background: #ffffff !important; box-shadow: 0 1px 3px rgba(19, 33, 27, 0.12) !important; }
+html[data-theme="light"] .filter-tabs button[aria-selected="true"] { color: #ffffff !important; }
+html[data-theme="light"] .schedule-toolbar .filter-tabs button[aria-selected="true"] { color: var(--text) !important; }
+html[data-theme="light"] /* switches: grey when off,
+html[data-theme="light"] green when on,
+html[data-theme="light"] the knob always white */
+input.switch { background: #d5dbd2 !important; border-color: #d5dbd2 !important; }
+html[data-theme="light"] input.switch::after { background: #ffffff !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); }
+html[data-theme="light"] input.switch:checked { background: #1fb877 !important; border-color: #1fb877 !important; }
+html[data-theme="light"] input.switch:checked::after { background: #ffffff !important; }
+html[data-theme="light"] /* the shop button in the top bar: a calm pill instead of gold */
+.hud .shop-link,
+html[data-theme="light"] .nav-shop,
+html[data-theme="light"] .hud a[href^="shop.html"] { background: #ffffff !important; color: var(--text) !important; border: 1px solid var(--line) !important; border-radius: 999px !important; }
+html[data-theme="light"] .chat-msg.mine p { background: #12261d !important; color: #ffffff !important; border: 0 !important; }
+html[data-theme="light"] .chat-msg:not(.mine) p { background: #ffffff !important; color: var(--text) !important; border: 1px solid var(--line) !important; }
+html[data-theme="light"] .chat-send { background: #12261d !important; color: #ffffff !important; border: 0 !important; }
+html[data-theme="light"] .mp-kicker { color: var(--muted) !important; }
+html[data-theme="light"] .week-btn { background: #ffffff !important; color: var(--text) !important; border: 1px solid var(--line) !important; }
+html[data-theme="light"] :is(h1, h2, h3) { text-shadow: none !important; }
+html[data-theme="light"] .xp-banner > span:not(.xp-rate) { background: #ffffff !important; color: var(--muted) !important; border: 1px solid var(--line) !important; }
+html[data-theme="light"] .xp-banner .xp-rate { color: #ffffff !important; }
+html[data-theme="light"] .step-no { color: #ffffff !important; }

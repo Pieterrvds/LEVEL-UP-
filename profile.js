@@ -1101,6 +1101,11 @@ function renderAppPanel() {
       </div>
       <h3 class="panel-sub" id="notifications">Notifications</h3>
       ${LevelUp.notifyHtml()}
+      <h3 class="panel-sub" id="look">Look</h3>
+      <label class="switch-row">
+        <span><b>Light look</b><small>Light colours instead of dark. Only on this device.</small></span>
+        <input type="checkbox" class="switch" role="switch" data-theme-switch ${window.LEVELUP_THEME === "light" ? "checked" : ""}>
+      </label>
     </section>`;
 }
 

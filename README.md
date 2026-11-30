@@ -13,6 +13,24 @@ Personal training platform with a sports-game look ("FC Ultimate"): players and 
 - `archive/webshop-v1/`: the old webshop, kept for reference
 - `archive/img/`: photos no longer used on the site
 
+## The look: dark or light
+The site wears the shapes of LEVEL-UP movement (the new app, in its own repository):
+
+- **Always:** buttons are pills and never slanted, one font (Inter) without capitals or slanted letters, labels and
+  profile photos are round, cards have soft corners, the chosen tab is a white pill, and a pop-up slides up from
+  the bottom on a phone (with a small handle on top). The bar at the bottom is calm: the open page sits in a pill.
+- **Dark (the standard):** the Carbon 2.0 colours and the photos of the gym behind the pages, as before.
+- **Light:** the colours of LEVEL-UP movement (light background, white cards, a dark green main button, green for
+  "on"), with no photos behind text. A member picks it with the sun button next to NL | EN (the top bar on a
+  computer, the menu on a phone, the footer) or in Profile → Settings → Look. The choice is remembered per browser
+  (`levelup.theme`); it is not stored in the account.
+
+How it is built: `look.js` is loaded in `<head>` on every page and sets `<html data-theme="dark|light">` before the
+page shows; it also adds the button after every `[data-lang-switch]` and keeps `<meta name="theme-color">` right.
+`look.css` is loaded last. Its first half (the shapes) always applies; its second half is every rule under
+`html[data-theme="light"]`. It overrides the older stylesheets, so many rules carry `!important`: a new component
+should be checked in both looks. The level colour, gold for XP and the mascot stay the same in both.
+
 ## Phones
 - **Five pages next to each other**, with a bar at the bottom: **For you · Home · Chat · Book · Scores**. Tap one, or
   swipe sideways: **the page follows your finger** and its neighbour comes along; let go past a third of the screen (or
@@ -67,6 +85,7 @@ Desktop is unchanged. The phone rules live in the `@media (max-width: 640px / 76
 - `i18n.js` + `i18n-nl.js`: Dutch translation layer (see "Dutch and English")
 - `privacy.html`: privacy policy (NL + EN)
 - `style.css` (shared + home), `shop.css`, `profile.css`, `admin.css`, `chat.css`
+- `look.css` + `look.js`: the look of the whole site, loaded after every other stylesheet (see "The look: dark or light")
 
 ## Server (Supabase)
 Accounts and all data live in Supabase (project `zdwlihbsmqiggpyensxc`, region eu-west-1). The website only uses

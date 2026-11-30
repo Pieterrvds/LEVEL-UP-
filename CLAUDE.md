@@ -25,6 +25,7 @@ Lees dit eerst, daarna `README.md` (daar staat elke functie in detail). Dit best
 - `mascot-looks.js`: 29 hoofddeksels per seizoen, feestdag en verjaardag.
 - `i18n.js` + `i18n-nl.js`: de code bevat Engelse brontekst, `i18n-nl.js` vertaalt naar het Nederlands (exacte sleutels en patronen met `{0}`). Elke nieuwe tekst voor bezoekers krijgt een regel in `i18n-nl.js`. `data-no-i18n` slaat een blok over.
 - `style.css` en de css per pagina: kleurstijl "Carbon 2.0" met tokens in `:root`. De levelkleur alleen op badge, XP-balk, eigen rij, cover en mascotte.
+- `look.css` + `look.js`: de vormen van LEVEL-UP movement over de hele site (pilknoppen, één lettertype zonder hoofdletters, pop-ups van onder op de telefoon), als laatste geladen. Donker is de standaard; `html[data-theme="light"]` is de lichte stijl, te kiezen met de zon-knop naast NL | EN of in Profiel → Instellingen → Stijl (`levelup.theme`, per toestel). **Kijk elk nieuw onderdeel in beide stijlen na.**
 - `supabase/schema.sql`: één bestand met alle tabellen, regels en functies, opnieuw uitvoerbaar. `supabase/functions/{payments,push,assistant}`: Edge Functions.
 
 ## Vaste afspraken
@@ -49,6 +50,7 @@ De testomgeving van de vorige sessies (lokale Postgres met `schema.sql` + testge
 
 Recent afgewerkt en live:
 
+- Nieuwe look (30 november 2026): de vormen van LEVEL-UP movement staan op de hele site (`look.css`, zie "The look: dark or light" in `README.md`). Donker blijft de standaard, met de foto's van de zaal; een lid kan zelf naar de lichte stijl wisselen. De schuine knoppen, de hoofdletters en het lettertype Barlow Condensed zijn niet meer te zien (ze staan nog in `style.css` en worden overschreven).
 - Kleurstijl Carbon 2.0, kortere teksten, pop-ups nagekeken.
 - Mascotte Levelupy: 29 looks door het jaar, verjaardag via de geboortedag in het account; op "Voor jou" spreekt hij de speler persoonlijk aan (voornaam, XP tot het volgende level, volgende sessie en trainer, speciale dag) en doet hij soms onhandig aan de ringen.
 - Levelupy heeft een eigen account dat één keer per maand post (Admin → Levelupy → "His own account").
