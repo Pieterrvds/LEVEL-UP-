@@ -19,17 +19,18 @@ The site wears the shapes of LEVEL-UP movement (the new app, in its own reposito
 - **Always:** buttons are pills and never slanted, one font (Inter) without capitals or slanted letters, labels and
   profile photos are round, cards have soft corners, the chosen tab is a white pill, and a pop-up slides up from
   the bottom on a phone (with a small handle on top). The bar at the bottom is calm: the open page sits in a pill.
-- **Dark (the standard):** the Carbon 2.0 colours and the photos of the gym behind the pages, as before.
+- **Midnight (the standard):** deep indigo with a soft gradient from lavender blue to cyan on the main button, the XP
+  bars and your own chat bubbles; the photos of the gym stay, fainter. Who never chose a look gets this one.
+- **Dark:** the Carbon 2.0 colours and the photos of the gym behind the pages (the standard until November 2026; who
+  picked it keeps it).
 - **Light:** the colours of LEVEL-UP movement (light background, white cards, a dark green main button, green for
   "on"), with no photos behind text.
-- **Midnight:** deep indigo with a soft gradient from lavender blue to cyan on the main button, the XP bars and
-  your own chat bubbles; the photos of the gym stay, fainter.
 
 A member picks a look in Profile → Settings → Look (three buttons) or with the button next to NL | EN (the top bar
 on a computer, the menu on a phone, the footer), which goes to the next look each time. The choice is remembered per
 browser (`levelup.theme`); it is not stored in the account.
 
-How it is built: `look.js` is loaded in `<head>` on every page and sets `<html data-theme="dark|light|midnight">`
+How it is built: `look.js` is loaded in `<head>` on every page and sets `<html data-theme="midnight|dark|light">`
 before the page shows; it also adds the button after every `[data-lang-switch]`, marks the chosen
 `[data-theme-set]` button and keeps `<meta name="theme-color">` right. `look.css` is loaded last. Its first part (the
 shapes) always applies; then come every rule under `html[data-theme="light"]` and the block

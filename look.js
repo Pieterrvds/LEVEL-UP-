@@ -1,8 +1,8 @@
-/* LEVEL-UP: the look. Three looks: dark (the standard), light and midnight. Loaded in <head> on every page, after
+/* LEVEL-UP: the look. Three looks: midnight (the standard), dark and light. Loaded in <head> on every page, after
    i18n.js where a page has it, so the choice is set before anything shows and the button speaks the page's language.
    Remembered per browser ("levelup.theme"). The colours themselves are in look.css (html[data-theme="…"]).
    - A button next to every NL | EN switch (added below) goes to the next look.
-   - [data-theme-set="dark|light|midnight"] picks one (Profile -> Settings -> Look). */
+   - [data-theme-set="midnight|dark|light"] picks one (Profile -> Settings -> Look). */
 (function () {
   const KEY = "levelup.theme";
   const root = document.documentElement;
@@ -14,9 +14,10 @@
     light: { bar: "#f5f6f2", label: "Light look", icon: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>') },
     midnight: { bar: "#0d0f1a", label: "Midnight look", icon: svg('<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18.5 15.5l.8 2 2 .7-2 .7-.8 2-.8-2-2-.7 2-.7z"/>') },
   };
-  const ORDER = ["dark", "light", "midnight"];
-  const known = (v) => (ORDER.includes(v) ? v : "dark");
-  let theme = "dark";
+  const ORDER = ["midnight", "dark", "light"];
+  // who never chose gets Midnight; a stored choice (also "dark") is kept
+  const known = (v) => (ORDER.includes(v) ? v : "midnight");
+  let theme = "midnight";
   try { theme = known(localStorage.getItem(KEY)); } catch { /* storage unavailable */ }
   const next = () => ORDER[(ORDER.indexOf(theme) + 1) % ORDER.length];
   function paint() {

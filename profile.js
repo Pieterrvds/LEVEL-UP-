@@ -1103,8 +1103,8 @@ function renderAppPanel() {
       ${LevelUp.notifyHtml()}
       <h3 class="panel-sub" id="look">Look</h3>
       <div class="look-pick" role="group" aria-label="Look">
-        ${[["dark", "Dark"], ["light", "Light"], ["midnight", "Midnight"]].map(([id, name]) => `
-        <button type="button" data-theme-set="${id}" aria-pressed="${(window.LEVELUP_THEME || "dark") === id}"><i class="look-dot look-${id}" aria-hidden="true"></i><span>${name}</span></button>`).join("")}
+        ${[["midnight", "Midnight"], ["dark", "Dark"], ["light", "Light"]].map(([id, name]) => `
+        <button type="button" data-theme-set="${id}" aria-pressed="${(window.LEVELUP_THEME || "midnight") === id}"><i class="look-dot look-${id}" aria-hidden="true"></i><span>${name}</span></button>`).join("")}
       </div>
       <p class="muted look-note">Only on this device.</p>
     </section>`;
