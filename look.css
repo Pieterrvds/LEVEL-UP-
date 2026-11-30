@@ -148,6 +148,11 @@ body *:not(h1):not(h2):not(h3):not(svg):not(svg *) { letter-spacing: 0 !importan
   .page-tabs-inner { gap: 0 !important; }
   .page-tab { padding-left: 10px !important; padding-right: 10px !important; }
 }
+/* the podium of the high scores: the heart's bigger tap area stops above the name under it, so a tap on the name
+   opens that player and does not give a like */
+.hs-pod button.like-badge::after { bottom: 0 !important; }
+.hs-pod .hs-pod-name { margin-top: 4px; }
+.hs-potm button.like-badge::after { right: 0 !important; } /* Player of the Month: the name stands right next to the heart */
 .fy-class { padding-top: 46px; }
 /* the shop's category tiles: the name always fits, also "Supplementen" on a small phone */
 @media (max-width: 760px) { .cat-text b { font-size: clamp(0.95rem, 4.3vw, 1.2rem) !important; overflow-wrap: anywhere; } }
