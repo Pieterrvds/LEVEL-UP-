@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>LEVEL-UP | Personal Training & Group Workouts</title>
-  <script src="i18n-nl.js?v=202612141000"></script>
-  <script src="i18n.js?v=202612141000"></script>
-  <script src="look.js?v=202612141000"></script>
+  <script src="i18n-nl.js?v=202612151000"></script>
+  <script src="i18n.js?v=202612151000"></script>
+  <script src="look.js?v=202612151000"></script>
   <meta name="description" content="Book your personal trainer in Aalst: 1:1, duo and group training. Earn XP every session, climb the ranks and level up.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LEVEL-UP">
@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0d0f1a">
   <!-- Before anything shows: the rank colour, and on a phone which of the pages opens (game.js "Phones: five pages") -->
-  <script>try{var d=document.documentElement,r=localStorage.getItem("levelup.rank");if(r)d.dataset.rank=r;var h=location.hash.slice(1);d.dataset.view=/^chat(\/|$)/.test(h)?"chat":/^(schedule|book)$/.test(h)?"book":/^(scores|highScores)$/.test(h)?"scores":h==="foryou"||(!h&&localStorage.getItem("levelup.fy"))?"foryou":"home"}catch(e){}</script>
+  <script>try{var d=document.documentElement,r=localStorage.getItem("levelup.rank");if(r)d.dataset.rank=r;if(localStorage.getItem("levelup.fy"))d.dataset.member="1";var h=location.hash.slice(1);d.dataset.view=/^chat(\/|$)/.test(h)?"chat":/^(schedule|book)$/.test(h)?"book":/^(scores|highScores)$/.test(h)?"scores":h==="foryou"||(!h&&localStorage.getItem("levelup.fy"))?"foryou":"home"}catch(e){}</script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="img/app/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
@@ -31,9 +31,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612141000">
-  <link rel="stylesheet" href="chat.css?v=202612141000">
-  <link rel="stylesheet" href="look.css?v=202612141000">
+  <link rel="stylesheet" href="style.css?v=202612151000">
+  <link rel="stylesheet" href="chat.css?v=202612151000">
+  <link rel="stylesheet" href="look.css?v=202612151000">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SportsActivityLocation","name":"LEVEL-UP Personal Training",
    "url":"https://pieterrvds.github.io/LEVEL-UP-/","telephone":"+32471955489","email":"PieterV-D-S@hotmail.com",
@@ -98,6 +98,22 @@
     <!-- The photo that hangs still behind the whole home page (a layer of its own, so the page can slide away
          from it on a phone) -->
     <div data-pg class="hero-bg home-photo" aria-hidden="true"></div>
+
+    <!-- DISCOVER: a phone, logged in. The Home tab is then "Discover": no pitch (your start screen is "For you"),
+         just what there is to find. See "Home and Discover" in README.md. -->
+    <section data-pg id="discover" class="discover">
+      <div class="container">
+        <h1 class="discover-title">Discover</h1>
+        <p class="discover-sub">Trainings, coaches and how LEVEL-UP works.</p>
+        <nav class="discover-jump" aria-label="On this page">
+          <a href="#about">How it works</a>
+          <a href="#programs">Training</a>
+          <a href="#team">Coaches</a>
+          <a href="#contact">Contact</a>
+          <a href="#faq">Q&amp;A</a>
+        </nav>
+      </div>
+    </section>
 
     <!-- HERO / TITLE SCREEN -->
     <section data-pg id="home" class="hero">
@@ -353,6 +369,22 @@
       </div>
     </section>
 
+    <!-- Phones: Book and Scores are pages of their own (the bar at the bottom), so the home page no longer repeats
+         them. A visitor gets a way in here: one button to the schedule and the top 3 (schedule.js fills it). -->
+    <section data-pg id="homeLinks" class="home-links">
+      <div class="container">
+        <a href="#schedule" class="home-link">
+          <span class="home-link-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+          <span class="home-link-text"><b>Book a session</b><small>Pick a free hour with your trainer.</small></span>
+          <span class="home-link-go" aria-hidden="true">›</span>
+        </a>
+        <a href="#scores" class="home-top">
+          <span class="home-top-head"><b>High scores</b><span class="home-top-more">Full ranking ›</span></span>
+          <span class="home-top-list" id="homeTop"></span>
+        </a>
+      </div>
+    </section>
+
     <!-- HIGH SCORES -->
     <section data-pg id="scores" class="section section-alt" data-v="scores">
       <div class="container">
@@ -437,7 +469,7 @@
     <section data-pg id="contact" class="section contact">
       <div class="container contact-grid">
         <div class="contact-info">
-          <p class="section-kicker">Level 6 · Contact</p>
+          <p class="section-kicker">Contact</p>
           <h2 class="section-title">Let's connect!</h2>
           <p class="contact-intro">Call, WhatsApp or send the form: we usually reply the same day.</p>
 
@@ -512,7 +544,7 @@
     <section data-pg id="faq" class="section section-alt faq">
       <div class="container faq-wrap">
         <div>
-          <p class="section-kicker">Level 7 · Questions</p>
+          <p class="section-kicker">Questions</p>
           <h2 class="section-title">Q&amp;A</h2>
           <p class="section-intro">The quick answers. Something else? <a href="#contact" class="text-link">Ask us</a> or send a WhatsApp.</p>
         </div>
@@ -538,11 +570,11 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ical.js@1.5.0/build/ical.min.js"></script>
-  <script src="game.js?v=202612141000"></script>
-  <script src="script.js?v=202612141000"></script>
-  <script src="schedule.js?v=202612141000"></script>
-  <script src="posts.js?v=202612141000"></script>
-  <script src="foryou.js?v=202612141000"></script>
-  <script src="chat.js?v=202612141000"></script>
+  <script src="game.js?v=202612151000"></script>
+  <script src="script.js?v=202612151000"></script>
+  <script src="schedule.js?v=202612151000"></script>
+  <script src="posts.js?v=202612151000"></script>
+  <script src="foryou.js?v=202612151000"></script>
+  <script src="chat.js?v=202612151000"></script>
 </body>
 </html>

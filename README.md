@@ -46,12 +46,37 @@ phone the admin sees the logo without the name; on a laptop (1141 to 1440 px wid
 without the name, the admin button without its word, and under 1281 px no settings wheel (Settings stays a tab of the
 profile). A menu item never breaks over two lines.
 
+## Home and Discover (phones)
+On a phone Book and Scores are pages of their own in the bar at the bottom, so the Home page no longer repeats the
+schedule and the high scores (a computer keeps the one long page). What the Home tab shows depends on who looks:
+
+- **A visitor** gets the pitch: the title with "Book a trainer" and the next open sessions, how it works (levels and
+  the demo), training, the coaches, then two pointers (`#homeLinks` in `index.html`): a button "Book a session" that
+  opens the Book page and the top 3 of the high scores (`renderHomeTop` in `schedule.js`) that opens Scores; then
+  reviews, contact and Q&A.
+- **Logged in** the tab is called **Discover** (a compass) and the pitch is gone, because the start screen is
+  "For you": a short header with jump links (`#discover`: how it works, training, coaches, contact, Q&A) and then
+  those parts. No pointers either: "For you" already shows your race and your next session.
+
+So every feature has one home: booking in Book, the ranking in Scores (plus your own race on "For you"), and
+everything there is to find out in Home / Discover.
+
+How it is built: `game.js` sets `html[data-member]` when someone is logged in (`applyRankTheme`); the `<head>` script
+of `index.html` sets it from the browser's memory of the last visit (`levelup.fy`) so the page does not jump while
+the account loads. `style.css` "Home and Discover" does the rest; the tab's name and icon are painted in
+`initTabBar`. The labels above Contact and Q&A lost their "Level 6 ·" and "Level 7 ·": levels 1 to 5 are the
+journey, and on a phone 4 and 5 are other tabs.
+
+The top bar on a narrow phone: the menu button always keeps its size. The bar first gives up space between its
+items (400 px and narrower), then the name next to the logo (388 px and narrower, and up to 480 px where the bag or
+the admin button is in the bar).
+
 ## Phones
 - **Five pages next to each other**, with a bar at the bottom: **For you · Home · Chat · Book · Scores**. Tap one, or
   swipe sideways: **the page follows your finger** and its neighbour comes along; let go past a third of the screen (or
   flick) and it slides on, else it springs back. All five are parts of `index.html` (only that part shows,
-  `html[data-view]`). The home page still holds everything, so scrolling it also passes the high scores and the
-  schedule; Book and Scores are the same sections on their own. Each page remembers where you were. `game.js`
+  `html[data-view]`). Book and Scores are sections of the home page that show only on their own tab (see "Home and
+  Discover (phones)"; logged in, the Home tab is called Discover). Each page remembers where you were. `game.js`
   "Phones: five pages" (`openSlide`, `setView`), `style.css` same title.
   - A logged-in member **starts on For you**; a visitor on Home (For you then tells what an account gives, the chat
     page asks to log in). Links keep working: `index.html#schedule` opens Book, `#scores` / `#highScores` Scores,

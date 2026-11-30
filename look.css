@@ -103,6 +103,14 @@ body *:not(h1):not(h2):not(h3):not(svg):not(svg *) { letter-spacing: 0 !importan
 @media (max-width: 480px) {
   .hud:has(.hud-admin) .brand-name { display: none; }
 }
+/* The menu button keeps its size on a phone (it used to be squeezed to a sliver at 360 px, and in the shop, with the
+   bag in the bar, up to 430 px): the bar gives up space between its items first, then the name next to the logo. */
+.menu-toggle { flex: none; }
+@media (max-width: 400px) { .hud { gap: 8px; } }
+@media (max-width: 388px) { .brand-name { display: none; } }
+@media (max-width: 480px) { .hud:has(.hud-cart) .brand-name { display: none; } }
+@media (max-width: 400px) { .hud:has(.hud-admin):has(.hud-cart) .hud-player-meta { display: none; } } /* the admin in the shop: six things in the bar */
+@media (max-width: 340px) { .hud { padding: 0 10px; } }
 
 /* "picked for you": a long title never climbs under the label in the corner */
 /* The top bar on a computer: a menu item never breaks over lines, and where the bar is tight (a laptop, someone logged

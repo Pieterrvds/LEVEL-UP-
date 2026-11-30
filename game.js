@@ -3068,6 +3068,10 @@ const LevelUp = (() => {
       if (player) localStorage.setItem("levelup.fy", "1");
       else localStorage.removeItem("levelup.fy");
     } catch {}
+    // The same for the look of the home page on a phone: logged in, the Home tab is "Discover" (html[data-member],
+    // style.css "Home and Discover")
+    if (player) root.dataset.member = "1";
+    else delete root.dataset.member;
   }
 
   function emit() {
@@ -4204,7 +4208,8 @@ const LevelUp = (() => {
     home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
     book: '<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3v3H8z"/>',
     scores: '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8M9 17h6"/>',
-    profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/>'
+    profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/>',
+    discover: '<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/>'
   };
   const tabIcon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">${TAB_ICONS[name]}</svg>`;
 
@@ -4553,6 +4558,19 @@ const LevelUp = (() => {
     document.body.appendChild(bar);
     document.body.classList.add("has-tabbar");
     tabBar = bar;
+    // Logged in, the Home tab is "Discover" (a compass): the pitch is for visitors, a member's start is "For you".
+    // Until the account is loaded the browser's memory of the last visit decides, as for the start screen.
+    try { if (!isReady && localStorage.getItem("levelup.fy")) docRoot.dataset.member = "1"; } catch {}
+    const homeTab = bar.querySelector('[data-tab="home"]');
+    let homeAs = null;
+    const paintHomeTab = () => {
+      const as = docRoot.dataset.member ? "discover" : "home";
+      if (as === homeAs) return;
+      homeAs = as;
+      homeTab.innerHTML = `${tabIcon(as)}<span>${as === "discover" ? "Discover" : "Home"}</span>`;
+    };
+    paintHomeTab();
+    document.addEventListener("levelup:change", paintHomeTab);
 
     // Profile in the menu (phones), first in the list
     const nav = document.getElementById("nav");

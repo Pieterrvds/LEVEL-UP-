@@ -3309,8 +3309,53 @@ body.fy-open #mpHero { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .fy-bar i, .fy-heart { transition: none; } }
 
+/* ---------- Home and Discover (phones) ----------
+   Book and Scores are pages of their own in the bar at the bottom, so the home page no longer repeats them there
+   (see the list of hidden parts under "Phones: five pages"). What the Home tab is depends on who looks:
+   - a visitor: the pitch (hero, how it works, training, coaches), then two pointers (#homeLinks: a button to the
+     schedule and the top 3 of the high scores), contact and questions;
+   - logged in (html[data-member], set by game.js and by the <head> script of index.html): "Discover". No hero
+     (the start screen is "For you"), a short header with jump links (#discover), and no pointers.
+   A computer keeps the one long page. */
+.discover, .home-links { display: none; }
+@media (max-width: 760px) {
+  html[data-member] main > #home, html[data-member] main > #home + .vine-divider { display: none; }
+  html[data-member] .discover { display: block; position: relative; padding: calc(var(--hud-h) + 28px) 0 0; }
+  html[data-member] #about { padding-top: 36px; }
+  .discover-title { margin: 0 0 6px; font-size: 2rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
+  .discover-sub { margin: 0 0 18px; color: var(--muted); font-size: 1rem; line-height: 1.45; }
+  .discover-jump { display: flex; flex-wrap: wrap; gap: 8px; }
+  .discover-jump a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+  .discover-jump a:active { border-color: var(--accent); }
+
+  html:not([data-member]) .home-links { display: block; position: relative; padding: 0 0 56px; }
+  .home-links .container { display: grid; gap: 12px; }
+  .home-link, .home-top { padding: 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); color: var(--text); text-decoration: none; }
+  .home-link { display: flex; align-items: center; gap: 14px; }
+  .home-link-ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--inset); color: var(--accent); }
+  .home-link-ic svg { width: 22px; height: 22px; }
+  .home-link-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .home-link-text b { font-size: 1.05rem; font-weight: 700; }
+  .home-link-text small { color: var(--muted); font-size: 0.88rem; line-height: 1.35; }
+  .home-link-go { flex: none; color: var(--muted); font-size: 1.5rem; line-height: 1; }
+  .home-top { display: grid; gap: 12px; }
+  .home-top-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .home-top-head b { font-size: 1.05rem; font-weight: 700; }
+  .home-top-more { flex: none; color: var(--accent); font-size: 0.88rem; font-weight: 600; }
+  .home-top-list { display: grid; gap: 10px; }
+  .home-top-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .home-top-place { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; background: var(--m); color: #000; font-style: normal; font-size: 0.8rem; font-weight: 800; }
+  .home-top-av { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; overflow: hidden; background: var(--inset); border: 1px solid var(--line); font-weight: 700; font-size: 0.9rem; }
+  .home-top-av img { width: 100%; height: 100%; object-fit: cover; }
+  .home-top-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  .home-top-xp { flex: none; color: var(--gold); font-weight: 700; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+  .home-top-empty { color: var(--muted); font-size: 0.9rem; }
+}
+
 /* ---------- Phones: five pages next to each other (For you · Home · Chat · Book · Scores) ----------
-   game.js sets html[data-view]; of index.html only that page shows. The home page still holds everything.
+   game.js sets html[data-view]; of index.html only that page shows. Book and Scores are parts of the home page
+   in the file, but show only on their own page (see "Home and Discover").
    A swipe: the page follows the finger and its neighbour comes along. Every page but the home page is one
    section; while it slides it "floats" (.pg-float: fixed to the screen) next to the other page, and .pg-solo gives
    it the looks of a page of its own. Home to Book or Scores (a section of the home page itself) can't float: there
@@ -3335,12 +3380,14 @@ body.fy-open #mpHero { display: none; }
      [data-pg] = every part of <main> (index.html, and game.js marks one that was forgotten). It is named here on
      purpose: with "main > *" the browser would work out the looks of the whole page again at every page change. */
   html[data-view="home"] main > #foryou, html[data-view="home"] main > #chat, html[data-view="home"] main > .view-photo,
+  html[data-view="home"] main > #schedule, html[data-view="home"] main > #scores,
   html[data-view="foryou"] main > [data-pg]:not(#foryou):not([data-photo="foryou"]),
   html[data-view="chat"] main > [data-pg]:not(#chat),
   html[data-view="book"] main > [data-pg]:not(#schedule):not([data-photo="book"]),
   html[data-view="scores"] main > [data-pg]:not(#scores):not([data-photo="scores"]) { position: absolute; top: -300vh; left: 0; width: 100%; content-visibility: hidden; }
   @supports not (content-visibility: hidden) {
     html[data-view="home"] main > #foryou, html[data-view="home"] main > #chat, html[data-view="home"] main > .view-photo,
+    html[data-view="home"] main > #schedule, html[data-view="home"] main > #scores,
     html[data-view="foryou"] main > [data-pg]:not(#foryou):not([data-photo="foryou"]),
     html[data-view="chat"] main > [data-pg]:not(#chat),
     html[data-view="book"] main > [data-pg]:not(#schedule):not([data-photo="book"]),

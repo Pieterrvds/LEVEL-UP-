@@ -1213,6 +1213,20 @@ function renderPotm() {
     <span class="hs-potm-xp">${Number(w.xp).toLocaleString("en-US")} XP<small>in ${esc(month)}</small></span>`;
 }
 
+// The home page on a phone points to the high scores with the top 3 of all time (index.html #homeLinks)
+function renderHomeTop() {
+  const box = document.getElementById("homeTop");
+  if (!box || !LevelUp.isReady()) return;
+  const rows = (LevelUp.getLeaderboard("all") || []).filter((r) => r.place <= 3).slice(0, 3);
+  box.innerHTML = rows.length ? rows.map((r, i) => `
+    <span class="home-top-row">
+      <i class="home-top-place" style="--m:${HS_MEDALS[i]}">${r.place}</i>
+      <span class="home-top-av">${r.avatarUrl ? `<img src="${esc(r.avatarUrl)}" alt="" loading="lazy" decoding="async">` : esc(r.name.trim().charAt(0).toUpperCase())}</span>
+      <span class="home-top-name">${esc(r.name)}</span>
+      <span class="home-top-xp">${r.xp.toLocaleString("en-US")} XP</span>
+    </span>`).join("") : `<span class="home-top-empty">No scores yet. Claim the #1 spot!</span>`;
+}
+
 function renderHighScores() {
   const list = document.getElementById("hsList");
   const podium = document.getElementById("hsPodium");
@@ -1293,6 +1307,7 @@ document.addEventListener("click", async (event) => {
 function renderAll() {
   renderDynamicTeam();
   renderHighScores();
+  renderHomeTop();
   renderBoard();
   renderQuestBoard();
   renderTrainerStats();
