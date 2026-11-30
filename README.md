@@ -96,8 +96,8 @@ The bar has five tabs; two of them depend on who looks (`initTabBar` in `game.js
 - Until the account is loaded, the browser's memory of the last visit decides the bar (`levelup.fy`: "1" a member,
   "c" a coach), so it does not change shape while loading.
 - Small things that came with it: the high scores say "4e, 5e" in Dutch; the labels "Level 4 ·" and "Level 5 ·" are
-  hidden above Scores and Book on a phone; the mascot's speech bubble on For you has its own line above your name
-  (the label "For you" steps aside while he talks); the hours in the booking list fit their boxes.
+  hidden above Scores and Book on a phone; the hours in the booking list fit their boxes. (The mascot's speech
+  bubble on For you may lie over the greeting for a moment: Pieter is fine with that.)
 
 ## Phones
 - **Five pages next to each other**, with a bar at the bottom: **For you · Home · Chat · Book · Scores** (the
