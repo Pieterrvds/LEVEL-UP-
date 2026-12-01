@@ -200,6 +200,26 @@ Video's bereiken het meest nieuwe mensen. Film ze verticaal, 10 tot 20 seconden:
 4. Levelupy op het scherm terwijl iemand een level stijgt.
 5. De groepsles in 15 seconden, met muziek.
 
+## 5b. De eerste reel: de app in 33 seconden · `reel-1-app-showcase.mp4`
+
+Staand, 1080 × 1920, 33 seconden, zonder geluid. Omslagbeeld: `reel-1-cover.jpg`.
+Wat je ziet: het logo, "Voor jou", een trainer boeken in drie tikken, de check-in die XP geeft en een level omhoog
+gaat (met Levelupy), het klassement en "Eerste sessie gratis · link in bio".
+
+De beelden komen uit de echte app, gevuld met testgegevens: de spelers (Lien, Jonas, Sara …) en de uren zijn
+verzonnen, de coaches en de prijzen zijn echt. Levelupy draagt zijn kerstmuts omdat de opname in december is gemaakt.
+
+Tekst erbij:
+
+Jouw training, in één app. 📲
+Boek je trainer in drie tikken, verdien XP met elke sessie en klim in het klassement.
+Je eerste sessie is gratis: link in bio.
+
+#personaltraining #aalst #levelup #fitnessapp #personaltraineraalst
+
+Zet er in Instagram zelf muziek onder: dat kan alleen in de app, niet in het bestand.
+Opnieuw maken: `tools/reel/` (zie README, "Instagram").
+
 ## 6. Nakijken voor je post
 
 - **Prijs:** klopt €30 voor de eerste sessie nog? Het staat op post 7 en in de bio.

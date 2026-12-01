@@ -1258,6 +1258,14 @@ form one grid (`rooster-voorbeeld.png` shows it), three story templates and six 
 The pictures are made by `node tools/instagram-posts.js` from the photos in `img/`; edit a text or photo there and run
 it again (one name as argument remakes only that picture).
 
+**The first reel** (`instagram/reel-1-app-showcase.mp4`, cover `reel-1-cover.jpg`): 33 seconds, 1080 × 1920, no
+sound. It is the real app, filmed in a browser: a "stage" page shows a caption and the app in a phone, the browser's
+own screen recording saves every frame, and ffmpeg puts them together. `tools/reel/reel.js` plays and records the
+take (it resets the test member first, so every take starts the same), `monteer.py` makes the edit (the celebration
+is sped up, the moment the high scores load again is cut) and `maak.sh` encodes it. These need the test environment
+of "Testen" in `CLAUDE.md` (a local database with test data and a stand-in for Supabase), which is not in the
+repository; the caption is in `instagram/teksten.md`.
+
 ## Adding a shop item
 Add an entry to `ITEMS` in `game.js` (id, name, price, category `supps`, `merch`, `tools`, `fuel` or `limited`, rarity, image or
 an emoji in `art`, optional `sizes` or `options: { label: "Flavour", values: [...] }`, perks, description, and for the
