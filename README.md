@@ -1248,6 +1248,10 @@ Everything is run from **admin → Shop**:
 - **Season 1 Hoodie** (`hoodie_s1`) is the first limited drop: 25 pieces, switched off until you set it live.
 
 ## Instagram (@levelup.movement)
+The site links to https://www.instagram.com/levelup.movement/ in three places in `index.html`: the Instagram button
+under Contact, the footer, and `sameAs` in the structured data for search engines. The business card
+(`business-cards/card.html`) carries the same handle.
+
 The folder `instagram/` holds a ready-made set in the site's style: `profielfoto.jpg`, nine posts of 1080 × 1350 px that
 form one grid (`rooster-voorbeeld.png` shows it), three story templates and six highlight covers of 1080 × 1920 px.
 `instagram/teksten.md` has the name, bio, links, a caption per post, a posting rhythm and what to check before posting.
