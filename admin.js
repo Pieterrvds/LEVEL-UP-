@@ -1782,7 +1782,7 @@ root.addEventListener("click", (event) => {
   }
   const payout = event.target.closest("[data-payout]");
   if (payout) {
-    const row = financeRows().find((r) => r.id === payout.dataset.payout);
+    const row = financeRows(periodRange(state.fin.mode, state.fin.offset)).find((r) => r.id === payout.dataset.payout);
     if (!row || !confirm(`Did you pay ${row.trainer?.name || row.id} ${money(row.owed)} for ${plural(row.unpaidSessions, "session")}? This marks them as paid out.`)) return;
     payout.disabled = true;
     LevelUp.markPayout(row.id)

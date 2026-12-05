@@ -231,6 +231,11 @@ function startHtml() {
     </div>`;
 }
 
+// The bell of a group chat: notifications on or off for yourself
+function muteButton(t) {
+  return `<button type="button" class="chat-tool ${t.muted ? "off" : ""}" data-chat-mute title="${t.muted ? "Notifications are off for this group. Tap to turn them on." : "Turn off notifications for this group"}" aria-pressed="${Boolean(t.muted)}" aria-label="${t.muted ? "Turn on notifications for this group" : "Turn off notifications for this group"}">${t.muted ? "🔕" : "🔔"}</button>`;
+}
+
 function renderThread() {
   const box = document.getElementById("chatThread");
   if (!box) return;
@@ -258,7 +263,7 @@ function renderThread() {
         </div>
         </span>
         ${coach && t.side === "client" ? `<a href="index.html#schedule" class="btn btn-small btn-primary chat-book" data-book-link="${esc(coach.id)}">Book</a>` : ""}
-        ${t.group ? `<button type="button" class="chat-tool ${t.muted ? "off" : ""}" data-chat-mute title="${t.muted ? "Notifications are off for this group. Tap to turn them on." : "Turn off notifications for this group"}" aria-pressed="${Boolean(t.muted)}" aria-label="${t.muted ? "Turn on notifications for this group" : "Turn off notifications for this group"}">${t.muted ? "🔕" : "🔔"}</button>
+        ${t.group ? `${muteButton(t)}
         ${t.canDelete ? `<button type="button" class="chat-tool" data-chat-delete title="Delete this group chat" aria-label="Delete this group chat">🗑</button>` : ""}
         <a href="index.html#schedule" class="btn btn-small btn-ghost chat-book">Classes</a>` : ""}
         <span class="chat-more">
@@ -719,6 +724,7 @@ root.addEventListener("click", async (event) => {
       await LevelUp.chatMute(state.active.id, !state.active.muted);
       state.active.muted = !state.active.muted;
       LevelUp.toast({ title: state.active.muted ? "Notifications off" : "Notifications on", text: state.active.muted ? "You won't get notifications from this group." : "You get notifications from this group again.", icon: state.active.muted ? "🔕" : "🔔", tone: "green" });
+      mute.outerHTML = muteButton(state.active); // the header is only rebuilt when another chat opens
       render();
       LevelUp.refreshChatUnread();
     } catch (err) {

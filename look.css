@@ -207,7 +207,8 @@ html[data-theme="light"] .section-alt { background: var(--bg-alt) !important; }
 html[data-theme="light"] .hud,
 html[data-theme="light"] .hud.scrolled::before,
 html[data-theme="light"] .hud::before { background: rgba(245, 246, 242, 0.92) !important; }
-html[data-theme="light"] .hud { border-bottom: 1px solid var(--line) !important; backdrop-filter: blur(8px); }
+/* no backdrop-filter on .hud itself: it would trap the fixed phone menu inside the header (see style.css) */
+html[data-theme="light"] .hud { border-bottom: 1px solid var(--line) !important; }
 html[data-theme="light"] .xp-track { background: var(--inset) !important; }
 html[data-theme="light"] .xp-fill { box-shadow: none !important; }
 html[data-theme="light"] /* cards: white with a hairline and a soft shadow */

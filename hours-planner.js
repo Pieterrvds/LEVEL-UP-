@@ -228,7 +228,7 @@ ${whatField(r)}
       return waits;
     };
     if (form.dataset.plForm === "weekly") {
-      const entry = { id, trainerId: old?.trainerId || form.dataset.trainer, weekday: Number(f.weekday.value), start: Number(f.start.value), end: Number(f.end.value), activity: given.activity, location: where.location };
+      const entry = { id, trainerId: old?.trainerId || form.dataset.trainer, kind: "open", weekday: Number(f.weekday.value), start: Number(f.start.value), end: Number(f.end.value), activity: given.activity, location: where.location };
       if (entry.end <= entry.start) { alert("The end time must be after the start time."); return; }
       if (!check(entry.trainerId, [...rows().filter((r) => r.id !== id), entry])) return;
       const copies = [...form.querySelectorAll("[name=copy]:checked")].map((c) => Number(c.value));
@@ -364,7 +364,7 @@ ${whatField(r)}
       return;
     }
     if (!d.next || (d.next.start === r.start && d.next.end === r.end && d.next.weekday === r.weekday)) { rerender(); return; }
-    const entry = { id: r.id, trainerId: r.trainerId, weekday: d.next.weekday, start: d.next.start, end: d.next.end, activity: r.activity || "", location: r.location || "" }; // a moved bar keeps what is given, and where
+    const entry = { id: r.id, trainerId: r.trainerId, kind: "open", weekday: d.next.weekday, start: d.next.start, end: d.next.end, activity: r.activity || "", location: r.location || "" }; // a moved bar keeps what is given, and where
     if (!check(r.trainerId, [...rows().filter((x) => x.id !== r.id), entry])) { rerender(); return; }
     if (!(await save(entry))) rerender();
   }

@@ -843,7 +843,8 @@ create policy "own rows or admin" on public.orders for select using (user_id = a
 create or replace function public._grant_xp(p_user uuid, p_amount integer, p_reason text)
 returns void language plpgsql security definer set search_path = public as $$
 begin
-  if p_amount = 0 then return; end if;
+  -- no amount, or nobody to give it to (a coach without an account): nothing to do
+  if p_amount = 0 or p_user is null then return; end if;
   update public.profiles set xp = greatest(0, xp + p_amount) where id = p_user;
   insert into public.xp_log (user_id, amount, reason) values (p_user, p_amount, p_reason);
   perform public._check_rewards(p_user);
